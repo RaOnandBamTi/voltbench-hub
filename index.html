@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoltBench — 7 high-ticket niche devices, priced and pressure-tested against owner complaints</title>
+<meta name="description" content="Independent spec-and-complaint comparison of 7 premium coffee and desk devices ($129–$400) and 5 recurring SaaS affiliate programs, with verified prices, weights, dimensions and voltage.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="VoltBench">
+<meta name="theme-color" content="#0f1216">
+<link rel="canonical" href="https://raonandbamti.github.io/voltbench-hub/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoltBench">
+<meta property="og:url" content="https://raonandbamti.github.io/voltbench-hub/">
+<meta property="og:title" content="VoltBench — 7 high-ticket niche devices, priced and pressure-tested against owner complaints">
+<meta property="og:description" content="Independent spec-and-complaint comparison of 7 premium coffee and desk devices ($129–$400) and 5 recurring SaaS affiliate programs, with verified prices, weights, dimensions and voltage.">
+<meta name="twitter:card" content="summary">
+<!-- No analytics, no pixels, no cookies, no third-party fonts or scripts. -->
+<style>
+:root{
+  --ink:#0f1216; --ink-2:#343b45; --ink-3:#5d6673; --line:#dfe2e6; --line-2:#eceef1;
+  --paper:#ffffff; --paper-2:#f6f7f8; --paper-3:#eef0f2;
+  --signal:#a8500a; --signal-2:#8a4208; --ok:#1c6647; --warn:#8a4b00; --bad:#8c2f24;
+  --max:1120px; --r:10px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ink:#f2f4f6; --ink-2:#c3c9d1; --ink-3:#949ca8; --line:#2a3038; --line-2:#20252c;
+    --paper:#0f1216; --paper-2:#151a20; --paper-3:#1b2129;
+    --signal:#f0a45e; --signal-2:#ffc48c; --ok:#69c69a; --warn:#e5a95f; --bad:#e88a7c;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.015em;font-weight:650}
+p{margin:0 0 .8em}
+small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:var(--paper);
+  border-bottom:1px solid var(--line)}
+@supports (background:color-mix(in srgb, red 50%, transparent)){
+  header.site{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(140%) blur(10px)}
+}
+.bar{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;text-decoration:none;font-size:17px}
+.mark{width:22px;height:22px;border:1.6px solid var(--ink);border-radius:5px;position:relative;display:inline-block}
+.mark::after{content:"";position:absolute;inset:4px 4px auto 4px;height:1.6px;background:var(--ink);
+  box-shadow:0 5px 0 var(--ink),0 10px 0 var(--ink)}
+.nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+.nav a{color:var(--ink-3);text-decoration:none;padding:4px 0}
+.nav a:hover{color:var(--ink)}
+@media (max-width:700px){.nav{display:none}}
+
+/* disclosure */
+.disclose{border-bottom:1px solid var(--line);background:var(--paper-2);font-size:13px;color:var(--ink-2)}
+.disclose .wrap{padding:11px 20px}
+.disclose strong{color:var(--ink);font-weight:650}
+
+/* hero */
+.hero{padding:52px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(28px,4.4vw,46px);max-width:19ch}
+.dek{margin-top:16px;font-size:clamp(15px,1.6vw,17.5px);color:var(--ink-2);max-width:64ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line-2);
+  font-size:13px;color:var(--ink-3)}
+.facts b{display:block;font-size:19px;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+
+/* sections */
+section{padding:44px 0}
+section+section{border-top:1px solid var(--line)}
+.shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.shead h2{font-size:clamp(21px,2.7vw,28px)}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:999px;padding:3px 9px;text-transform:uppercase}
+.sdek{color:var(--ink-2);max-width:70ch;margin:8px 0 24px;font-size:15px}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:999px;
+  padding:7px 13px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.chip:hover{border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* product card */
+.grid{display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.card.hide{display:none}
+.chead{display:grid;grid-template-columns:1fr auto;gap:10px 18px;padding:20px 20px 0;align-items:start}
+.pname{font-size:19px;letter-spacing:-.02em}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:7px;font-size:12.5px;color:var(--ink-3)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+.price{text-align:right;white-space:nowrap}
+.price .p{font-size:22px;font-weight:660;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.price .st{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.body{padding:16px 20px 0}
+.verdict{font-size:15px;color:var(--ink-2);margin-bottom:16px;max-width:66ch}
+.verdict b{color:var(--ink)}
+
+.two{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+table.spec{width:100%;border-collapse:collapse;font-size:13.5px}
+table.spec th,table.spec td{text-align:left;padding:6px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.spec th{color:var(--ink-3);font-weight:500;width:44%}
+table.spec td{font-variant-numeric:tabular-nums;color:var(--ink)}
+.unpub{color:var(--warn)}
+.voltdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.v-any{background:var(--ok)} .v-us{background:var(--warn)} .v-none{background:var(--ink-3)}
+
+h4.lbl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;font-weight:650}
+ol.gripe{margin:0;padding:0 0 0 18px;font-size:13.8px;color:var(--ink-2)}
+ol.gripe li{margin-bottom:9px}
+ol.gripe b{color:var(--ink);font-weight:600}
+ol.gripe .src{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.note{font-size:12px;color:var(--ink-3);margin-top:10px;line-height:1.45}
+
+.split{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.split div{border:1px solid var(--line-2);border-radius:8px;padding:11px 13px;background:var(--paper-2)}
+.split .yes{border-left:3px solid var(--ok)} .split .no{border-left:3px solid var(--bad)}
+.split span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+
+.cfoot{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0 0;padding:16px 20px 20px;border-top:1px solid var(--line-2)}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:10px 15px;font-size:14px;font-weight:600;
+  text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+.btn:hover{border-color:var(--ink-3)}
+.btn.buy{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.buy:hover{background:var(--signal-2);border-color:var(--signal-2)}
+.btn .arw{font-size:12px;opacity:.7}
+.cfoot .fine{margin-left:auto;font-size:11.5px;color:var(--ink-3);text-align:right}
+
+/* callout */
+.callout{border:1px solid var(--line);border-left:3px solid var(--signal);border-radius:8px;background:var(--paper-2);
+  padding:16px 18px;margin:22px 0}
+.callout h4{font-size:14.5px;margin-bottom:6px}
+.callout p{font-size:14px;color:var(--ink-2);margin:0}
+.callout p+p{margin-top:8px}
+
+/* matrix */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r)}
+table.matrix{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+table.matrix th,table.matrix td{padding:10px 12px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+table.matrix thead th{background:var(--paper-2);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:650;position:sticky;top:0}
+table.matrix td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.matrix tr:last-child td{border-bottom:0}
+
+/* saas */
+.saas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.s-card{border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;background:var(--paper)}
+.s-card h3{font-size:17px;margin-bottom:4px}
+.s-rate{display:flex;align-items:baseline;gap:8px;margin:10px 0 12px}
+.s-rate .big{font-size:30px;font-weight:680;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.s-rate small{color:var(--ink-3);font-size:12.5px}
+table.kv{width:100%;border-collapse:collapse;font-size:13px}
+table.kv th,table.kv td{text-align:left;padding:5px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.kv th{color:var(--ink-3);font-weight:500;width:46%}
+table.kv td{font-variant-numeric:tabular-nums}
+.s-math{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--paper-2);font-size:12.8px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums}
+.s-math b{color:var(--ink)}
+
+/* tables inside prose */
+.prose{max-width:76ch}
+.prose h3{font-size:16.5px;margin:26px 0 8px}
+.prose p,.prose li{font-size:14.6px;color:var(--ink-2)}
+.prose ul{padding-left:20px;margin:0 0 12px}
+.prose li{margin-bottom:6px}
+.prose code{font-family:var(--mono);font-size:12.6px;background:var(--paper-3);padding:1.5px 5px;border-radius:4px;color:var(--ink)}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);background:var(--paper-2);padding:30px 0 46px;font-size:13px;color:var(--ink-3)}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+footer a{color:var(--ink-2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.rule{border-top:1px solid var(--line);margin:24px 0 18px}
+
+/* print */
+@media print{
+  header.site,.filters,.cfoot .btn,.nav{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  section{padding:16px 0;break-inside:avoid}
+  .card{break-inside:avoid;border-color:#999}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>VoltBench</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#gear">Devices</a>
+      <a href="#matrix">Matrix</a>
+      <a href="#software">Software</a>
+      <a href="#money">The math</a>
+      <a href="systeme_vs.html">Funnel costs</a>
+      <a href="#method">Method</a>
+    </nav>
+  </div>
+</header>
+
+<div class="disclose">
+  <div class="wrap">
+    <strong>Affiliate disclosure.</strong> VoltBench earns a commission when you buy through links on this page, at no extra cost to you. Rankings are not sold: every device below is here because its specs and its owner complaints were readable on the record, not because of what it pays. <strong>As an Amazon Associate we earn from qualifying purchases.</strong> Prices were checked on 9 December 2026 and can change.
+  </div>
+</div>
+
+<main id="top">
+
+<section class="hero wrap">
+  <div class="kicker">Verified 9 Dec 2026 · 7 devices · 5 software programs</div>
+  <h1>Seven $129–$400 devices, judged by the complaints you will actually have.</h1>
+  <p class="dek">Most buying guides repeat the brand's feature list. This one starts from the spec sheet — weight, dimensions, watts, volts — then adds what owners report after six months. Two of these seven devices take 120&nbsp;V only. Four have no plug at all. That distinction decides more purchases than any review score.</p>
+  <div class="facts">
+    <div><b class="num">7</b>devices, price-checked at the brand store</div>
+    <div><b class="num">$129.90 – $399.95</b>current price band</div>
+    <div><b class="num">4 of 7</b>voltage-agnostic (no mains power)</div>
+    <div><b class="num">4.5%</b>Amazon commission, Kitchen category</div>
+    <div><b class="num">60%</b>highest verified recurring SaaS rate</div>
+  </div>
+</section>
+
+<section id="gear">
+  <div class="wrap">
+    <div class="shead">
+      <h2>Track A — the devices</h2>
+      <span class="tag">specs + owner complaints</span>
+    </div>
+    <p class="sdek">Every price below is the number printed on the manufacturer's own store page on 9 December 2026, with the stock state at that moment. We do not quote Amazon prices: the Associates agreement restricts how cached Amazon prices may be shown, so Amazon is linked as a destination, never as a price source.</p>
+
+    <div class="filters" role="group" aria-label="Filter devices by category">
+      <button class="chip" data-filter="all" aria-pressed="true">All 7</button>
+      <button class="chip" data-filter="coffee" aria-pressed="false">Coffee</button>
+      <button class="chip" data-filter="desk" aria-pressed="false">Desk</button>
+      <button class="chip" data-filter="kitchen" aria-pressed="false">Kitchen</button>
+    </div>
+
+    <div class="grid">
+
+      <!-- 1 -->
+      <article class="card" data-cat="coffee" id="p-opus">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Fellow Opus 2 Conical Burr Grinder</h3>
+            <div class="pmeta">
+              <span class="pill">coffee</span>
+              <span>Made by Fellow · Portland, USA</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">$199.95</span><span class="st">brand store · in stock</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>The one grinder here that does filter and espresso.</b> It is also the one with the thinnest long-term record: Opus 2 shipped with larger 48&nbsp;mm burrs and a revised ionizer, so most of the complaint corpus below belongs to the original Opus, which shares the body and the adjustment concept.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="num">2.3 kg / 5.1 lb</td></tr>
+                <tr><th>Dimensions (L×W×H)</th><td class="num">206 × 130 × 267 mm</td></tr>
+                <tr><th>Power draw</th><td class="num">300 W</td></tr>
+                <tr><th>Voltage</th><td class="unpub">Not published on the US product page — watts only</td></tr>
+                <tr><th>Burrs</th><td>48 mm conical steel, stepless dial, 40 marked settings</td></tr>
+                <tr><th>Dose / catch cups</th><td>100 g bin · brew cup + espresso cup (54/58 mm)</td></tr>
+                <tr><th>Warranty</th><td>2 years</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>Retention you have to beat out of it.</b> 35 of 138 scored Opus owners name it: grounds sit in the chute and land on the base plate when the cup comes out.
+                  <span class="src">ownersreview.com aggregation of 138 owner verdicts, 1,138 comments</span></li>
+                <li><b>Static that returns.</b> The anti-static parts clog with fines over weeks; owners report brushing the exit chute to get behaviour back.
+                  <span class="src">same aggregation; owners’ own fixes cited</span></li>
+                <li><b>Espresso dialing is fiddly.</b> Micro-adjustment lives under the lid; 10 owners call the workflow a pain and 13 report grind drifting between uses.
+                  <span class="src">same aggregation</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>You single-dose, brew filter most days, want a small quiet electric grinder and will accept a brush-and-bang ritual.</div>
+            <div class="no"><span>Skip if</span>Espresso is the main job, or you want a grinder that needs no fiddling. Owners repeatedly point to hand grinders at this price as the better espresso tool.</div>
+          </div>
+          <div class="callout" style="margin-bottom:0">
+            <h4>Alternative in this page's own list</h4>
+            <p>Filter-only and you never plan to pull shots? The <a href="#p-ode">Ode Gen 2</a> is $200 more and does one thing better. Manual and travelling? The <a href="#p-c40">C40 MK4</a> removes the electronics entirely.</p>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://fellowproducts.com/products/opus-2-conical-burr-grinder" target="_blank" rel="noopener">Spec source · Fellow</a>
+          <a class="btn buy" data-amazon data-search="Fellow Opus 2 conical burr grinder" href="https://www.amazon.com/s?k=Fellow+Opus+2+conical+burr+grinder" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $9.00 at 4.5%</span>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card" data-cat="coffee" id="p-ode">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Fellow Ode Brew Grinder Gen 2</h3>
+            <div class="pmeta">
+              <span class="pill">coffee</span>
+              <span>Made by Fellow · Portland, USA</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">$399.95</span><span class="st">brand store · in stock</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>Above the $350 line, and honest about what it is not:</b> the manufacturer's own page says it will not grind for espresso. If filter coffee is 90% of your brewing, this is the most consistent thing here; if it is 80%, it is the wrong $400.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="num">4.6 kg / 10.14 lb</td></tr>
+                <tr><th>Dimensions (L×W×H)</th><td class="num">239 × 105 × 248.3 mm</td></tr>
+                <tr><th>Power</th><td class="num">120 V~, 140 W, 1.3 A, 50–60 Hz</td></tr>
+                <tr><th>Voltage reality</th><td><span class="voltdot v-us"></span>120 V only on this page. Korea/EU: 220–240 V needs a different model, not an adapter.</td></tr>
+                <tr><th>Burrs</th><td>64 mm flat steel · 11 settings / 31 steps</td></tr>
+                <tr><th>Other</th><td>100 g capacity, auto-stop, 1 m cord, 2-year warranty</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>Static comes back after about six weeks.</b> Retention climbs from ~0.1 g to 0.5–0.7 g until the chute and ionizer pins are brushed.
+                  <span class="src">Home-Barista "Ode V2 owners, static?" thread; 18-source roundup</span></li>
+                <li><b>It stalls on big coarse batches.</b> Owners report jams over 50 g at coarse settings; the motor is small and slow feeding helps.
+                  <span class="src">Home-Barista stalling threads, 2025–2026</span></li>
+                <li><b>Design detail that traps coffee.</b> The catch-cup fins hold grounds; several owners simply stop using the cup. A minority report unit-to-unit noise or a shutdown clunk.
+                  <span class="src">owner roundup, 188 scored owners</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>Pour-over, drip or batch brew is the whole job and you want repeatable grind without dosing by hand.</div>
+            <div class="no"><span>Skip if</span>You want one grinder for everything, you routinely grind 60 g+ dark roast, or you are outside North America and unwilling to source the right voltage.</div>
+          </div>
+          <div class="callout" style="margin-bottom:0">
+            <h4>Alternative in this page's own list</h4>
+            <p>Need espresso too and $200 less? <a href="#p-opus">Opus 2</a>. Grinding for one cup, by hand, anywhere? <a href="#p-c40">C40 MK4</a>.</p>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://fellowproducts.com/products/ode-brew-grinder-gen-2" target="_blank" rel="noopener">Spec source · Fellow</a>
+          <a class="btn buy" data-amazon data-search="Fellow Ode Brew Grinder Gen 2" href="https://www.amazon.com/s?k=Fellow+Ode+Brew+Grinder+Gen+2" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $18.00 at 4.5%</span>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card" data-cat="desk" id="p-q1">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Keychron Q1 Max (75%, knob, fully assembled)</h3>
+            <div class="pmeta">
+              <span class="pill">desk</span>
+              <span>Keychron · Hong Kong</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">$209.99</span><span class="st">sale · list $229.99 · in stock</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>1.7 kg of machined aluminium that needs no wall power at all</b> — it charges over USB-C, so the 110/220 V problem does not exist here. The price of entry is a stabilizer lottery and a firmware step you should do on day one.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="num">1,724 g ±10 g (assembled)</td></tr>
+                <tr><th>Footprint</th><td class="num">327.5 × 145 mm · 20.7 mm front height</td></tr>
+                <tr><th>Power</th><td><span class="voltdot v-any"></span>USB-C / 4,000 mAh — no mains voltage dependency</td></tr>
+                <tr><th>Links</th><td>2.4 GHz dongle, Bluetooth 5.1 (3 devices), wired · 1000 Hz wired/2.4 GHz, 90 Hz Bluetooth</td></tr>
+                <tr><th>Firmware</th><td>QMK + Keychron Launcher; hot-swap; screw-in stabs</td></tr>
+                <tr><th>Battery rating</th><td>180 h backlight off · ~100 h RGB lowest</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>The stabilizer lottery.</b> Spacebar and backspace rattle out of the box on some units; the community fix is a re-lube or a ~$20 Durock set.
+                  <span class="src">r/Keychron "Q1 Max Stabs Are Terrible!" and Q-series threads</span></li>
+                <li><b>Chatter / double presses on some batches.</b> Reported with Jupiter Banana switches; the diagnosis in long threads points at hot-swap sockets, and a firmware update raises debounce from 20 ms to 50 ms.
+                  <span class="src">r/Keychron debounce thread; GitHub Q1 Max default config</span></li>
+                <li><b>Buying direct is the risk, not the board.</b> Owners report slow direct support and recommend the retail channel with a return window. The 90 Hz Bluetooth link is also not a gaming link, whatever the box implies.
+                  <span class="src">r/Keychron "do not buy directly from Keychron"; long-form review measurements</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>You want one heavy, repairable, QMK-programmable board and will spend an hour tuning stabilizers.</div>
+            <div class="no"><span>Skip if</span>You want it perfect out of the box, or you need 1000 Hz over Bluetooth.</div>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://www.keychron.com/products/keychron-q1-max-qmk-via-wireless-custom-mechanical-keyboard" target="_blank" rel="noopener">Spec source · Keychron</a>
+          <a class="btn buy" data-amazon data-search="Keychron Q1 Max wireless mechanical keyboard" href="https://www.amazon.com/s?k=Keychron+Q1+Max+wireless+mechanical+keyboard" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $5.25 at 2.5% (electronics)</span>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card" data-cat="kitchen" id="p-aarke">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Aarke Carbonator 3 Steel</h3>
+            <div class="pmeta">
+              <span class="pill">kitchen</span>
+              <span>Aarke · Sweden</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">$250</span><span class="st">brand store · in stock</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>No cord, no electronics, no voltage question.</b> It is a lever and a gasket. That is also why the failure mode is a $250 paperweight when the head seal goes — and the seal is the single most reported failure.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="num">3.7 lb / 1.68 kg</td></tr>
+                <tr><th>Dimensions</th><td class="num">16.3 × 6.02 × 10.16 in</td></tr>
+                <tr><th>Power</th><td><span class="voltdot v-none"></span>None — cordless, electricity-free</td></tr>
+                <tr><th>Bottle</th><td>1 L PET, 800 ml to the fill line</td></tr>
+                <tr><th>Cylinder</th><td>400–425 g / 60 L standard; ~$21 per refill on the brand's subscription</td></tr>
+                <tr><th>Body</th><td>SUS304 stainless; rated for 10,000+ carbonation cycles</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>Head-unit seal failure.</b> Water enters the gas path, CO2 escapes, carbonation stops. The brand's own troubleshooting page is built around this gasket.
+                  <span class="src">aarke.us gasket-replacement guide</span></li>
+                <li><b>Durability is the loudest theme.</b> On the German storefront, 57 of 72 durability mentions are negative — dead units at two weeks, at a year, and an inner mechanical contact that breaks.
+                  <span class="src">Amazon.de review themes for the same model</span></li>
+                <li><b>Gas burn rate and slow warranty.</b> Owners report a first 60 L cylinder gone in two weeks; several describe weeks of email before a replacement decision.
+                  <span class="src">owner reviews, 2026</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>You drink sparkling water daily, want zero counter electronics, and value the refillable-cylinder route over a plastic appliance.</div>
+            <div class="no"><span>Skip if</span>You want a five-year appliance. Budget the gasket and a spare cylinder as part of the purchase.</div>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://aarke.us/products/carbonator-3-steel" target="_blank" rel="noopener">Spec source · Aarke US</a>
+          <a class="btn buy" data-amazon data-search="Aarke Carbonator 3 stainless steel" href="https://www.amazon.com/s?k=Aarke+Carbonator+3+stainless+steel" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $7.50 at 3% (home)</span>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card" data-cat="coffee" id="p-pico">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Wacaco Picopresso</h3>
+            <div class="pmeta">
+              <span class="pill">coffee</span>
+              <span>Wacaco · Hong Kong</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">$129.90</span><span class="st">brand store · in stock</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>The only espresso machine on this page, and the least forgiving.</b> 350 g, 18 bar, no heater: you supply boiling water, a grinder good enough for espresso, and the patience to dial in by feel. It will make a better shot than a $500 appliance — after about a week of bad ones.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="num">350 g / 12.35 oz</td></tr>
+                <tr><th>Dimensions</th><td class="num">71 × 78 × 106 mm</td></tr>
+                <tr><th>Power</th><td><span class="voltdot v-none"></span>None — manual pump, does not heat water</td></tr>
+                <tr><th>Basket</th><td>Ø52 mm, 18 g, naked portafilter</td></tr>
+                <tr><th>Max pressure</th><td>18 bar (≈13 kg of hand force at peak)</td></tr>
+                <tr><th>Water</th><td>80 ml · 2-year warranty</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>It gets too hot to hold.</b> After a proper preheat the body is uncomfortable; one owner reported blisters on both thumbs. A sleeve is sold separately.
+                  <span class="src">Home-Barista Picopresso thread, 2022</span></li>
+                <li><b>No pressure gauge, so the grinder decides.</b> The same owner failed repeatedly with a general-purpose hand grinder and succeeded with an espresso-specific one — an unlisted cost of ownership.
+                  <span class="src">Home-Barista, same thread</span></li>
+                <li><b>Wear parts.</b> Across owner comments: shower-screen gasket at ~1 year, piston near 2 years, a pump-button pin at ~2.5 years. Slight leaks at the pump are reported too.
+                  <span class="src">aggregated owner reports, 8 video reviews + comments</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>You already own an espresso-capable grinder and want café-grade shots in a hotel room, tent or office.</div>
+            <div class="no"><span>Skip if</span>You want repeatability without practice, or you would have to buy a second grinder to make it work.</div>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://www.wacaco.com/products/picopresso" target="_blank" rel="noopener">Spec source · Wacaco</a>
+          <a class="btn buy" data-amazon data-search="Wacaco Picopresso portable espresso" href="https://www.amazon.com/s?k=Wacaco+Picopresso+portable+espresso" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $5.85 at 4.5%</span>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card" data-cat="kitchen" id="p-cup">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Moccamaster Cup-One</h3>
+            <div class="pmeta">
+              <span class="pill">kitchen</span>
+              <span>Technivorm · Netherlands</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">$260</span><span class="st">brand store · in stock</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>A 120 V machine with a 5-year warranty, hand-built in the Netherlands, that makes exactly one 10 oz cup.</b> The spec sheet is unusually complete — volts, watts, weight, dimensions are all printed. The complaints are about the last 5% of the brew, not the build.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="num">3.90 lb / 1.77 kg</td></tr>
+                <tr><th>Dimensions (H×W×D)</th><td class="num">11.75 × 10.25 × 6.50 in</td></tr>
+                <tr><th>Power</th><td class="num">120 V, 1200 W</td></tr>
+                <tr><th>Voltage reality</th><td><span class="voltdot v-us"></span>This listing is 120 V. In Korea or the EU, buy the regional 220–240 V model — a converter is not a solution at 1200 W.</td></tr>
+                <tr><th>Capacity</th><td>0.33 L / 10 oz · brew ≈4 min · auto-off at 12 min</td></tr>
+                <tr><th>Warranty</th><td>5 years, lifetime repair service</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>The drain hole clogs.</b> Fine grinds stall the brew; owners have drilled the hole out. The brand says the restriction is deliberate, to keep contact time.
+                  <span class="src">Home-Barista Cup-One thread; retail review roundup</span></li>
+                <li><b>No hot plate, lukewarm by design.</b> It brews at 196–205 °F and stops there; anyone used to a warming plate finds the second half of the cup cool.
+                  <span class="src">review measurements and owner comments</span></li>
+                <li><b>Fiddly physical details.</b> A non-detachable reservoir that spills when filling, and a lid that falls off unless seated precisely. Amazon average sits at 3.8 stars against 4.6 on the brand's own store.
+                  <span class="src">Homes &amp; Gardens review citing both storefronts</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>You drink one good cup, want a repairable machine with a 5-year warranty, and will grind medium-coarse.</div>
+            <div class="no"><span>Skip if</span>You want two cups, a hot plate, or you grind fine for a different brewer.</div>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://us.moccamaster.com/products/cup-one" target="_blank" rel="noopener">Spec source · Moccamaster USA</a>
+          <a class="btn buy" data-amazon data-search="Technivorm Moccamaster Cup-One 69212" href="https://www.amazon.com/s?k=Technivorm+Moccamaster+Cup-One+69212" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $11.70 at 4.5%</span>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="card" data-cat="coffee" id="p-c40">
+        <div class="chead">
+          <div>
+            <h3 class="pname">Comandante C40 MK4 Nitro Blade (Black)</h3>
+            <div class="pmeta">
+              <span class="pill">coffee</span>
+              <span>Comandante · Munich, Germany</span>
+              <span class="num">verified 2026-12-09</span>
+            </div>
+          </div>
+          <div class="price"><span class="p num">€259</span><span class="st">brand store · sold out on check date</span></div>
+        </div>
+        <div class="body">
+          <p class="verdict"><b>The only product here that was out of stock at the brand store on the day we checked</b> — a deliberate inclusion. It is also the one whose manufacturer publishes the least: no weight, no dimensions, on a €259 product. US retail ran $310.95–$331.95 the same week.</p>
+          <div class="two">
+            <div>
+              <h4 class="lbl">Measured spec</h4>
+              <table class="spec">
+                <tr><th>Weight</th><td class="unpub">Not published on the product page</td></tr>
+                <tr><th>Dimensions</th><td class="unpub">Not published on the product page</td></tr>
+                <tr><th>Power</th><td><span class="voltdot v-none"></span>None — hand crank</td></tr>
+                <tr><th>Capacity</th><td>2 × 40 g jars (glass + polymer)</td></tr>
+                <tr><th>Adjustment</th><td>Internal, click-based; Red Clix axle sold separately for espresso resolution</td></tr>
+                <tr><th>Made in</th><td>Germany (Nitro Rex steel burr set)</td></tr>
+              </table>
+            </div>
+            <div>
+              <h4 class="lbl">What owners complain about</h4>
+              <ol class="gripe">
+                <li><b>Internal click adjustment is dated.</b> You remove the jar and count clicks from zero while external-dial rivals adjust in one turn; 14 of 113 scored owners name it.
+                  <span class="src">owner roundup, 113 verdicts</span></li>
+                <li><b>Price against newer competition.</b> 16 owners say $250–300+ is hard to justify next to 1Zpresso K-Ultra/K6-class grinders.
+                  <span class="src">same roundup; Reddit r/pourover corpus 2025–2026</span></li>
+                <li><b>Slow at espresso fineness and static in the glass jar.</b> Fine settings take real arm work, and grounds cling to borosilicate in dry air.
+                  <span class="src">same roundup; jar guide</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="split">
+            <div class="yes"><span>Buy if</span>You want a repairable, serviceable grinder with a decade-long parts story and you brew filter, mostly.</div>
+            <div class="no"><span>Skip if</span>You change grind settings daily, or you want espresso without buying the Red Clix upgrade.</div>
+          </div>
+          <div class="callout" style="margin-bottom:0">
+            <h4>Stock is part of the review</h4>
+            <p>Sold out at the brand store on 9 December 2026, in stock at US retailers the same day at $310.95–$331.95. When the direct channel is empty, the affiliate route changes with it — which is exactly what the daily monitor on this site is built to catch.</p>
+          </div>
+        </div>
+        <div class="cfoot">
+          <a class="btn" href="https://comandantegrinder.com/products/c40-mk4-nitro-blade-black" target="_blank" rel="noopener">Spec source · Comandante</a>
+          <a class="btn buy" data-amazon data-search="Comandante C40 MK4 Nitro Blade" href="https://www.amazon.com/s?k=Comandante+C40+MK4+Nitro+Blade" target="_blank" rel="sponsored nofollow noopener">Check on Amazon <span class="arw" aria-hidden="true">↗</span></a>
+          <span class="fine">Commission if you buy: ≈ $14.00 at 4.5% on ~$311</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="callout">
+      <h4>What "120 V" costs you if you live in Seoul, Berlin or Amsterdam</h4>
+      <p>Four of the seven devices above draw no mains power at all — the Picopresso, the C40, the Aarke Carbonator and the Keychron (USB-C). One is <em>unpublished</em> (Opus 2 prints watts only). Two are explicitly 120 V: the Ode Gen 2 and the Cup-One.</p>
+      <p>A 1200 W brewer on a 220 V supply is not an adapter problem; it is a different heating element or a step-down transformer rated for the load. Buy the regional model, or buy one of the four that has no plug.</p>
+    </div>
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="wrap">
+    <div class="shead"><h2>The whole page in one table</h2><span class="tag">sort-free, phone-scrollable</span></div>
+    <p class="sdek">Prices are brand-store prices on 9 December 2026. Commission estimates use the Amazon Associates category rate — they are arithmetic, not predictions.</p>
+    <div class="tw">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th scope="col">Device</th><th scope="col">Origin</th><th scope="col">Price</th>
+            <th scope="col">Weight</th><th scope="col">Power / volts</th>
+            <th scope="col">Single biggest gripe</th><th scope="col">Est. commission</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="#p-opus">Fellow Opus 2</a></td><td>USA</td><td class="n">$199.95</td><td class="n">2.3 kg</td><td>300 W · volts unpublished</td><td>Retention you must bang out</td><td class="n">$9.00</td></tr>
+          <tr><td><a href="#p-ode">Fellow Ode Gen 2</a></td><td>USA</td><td class="n">$399.95</td><td class="n">4.6 kg</td><td>120 V · 140 W</td><td>Static returns at ~6 weeks</td><td class="n">$18.00</td></tr>
+          <tr><td><a href="#p-q1">Keychron Q1 Max</a></td><td>Hong Kong</td><td class="n">$209.99</td><td class="n">1.72 kg</td><td>USB-C · no mains</td><td>Stabilizer lottery</td><td class="n">$5.25</td></tr>
+          <tr><td><a href="#p-aarke">Aarke Carbonator 3</a></td><td>Sweden</td><td class="n">$250</td><td class="n">1.68 kg</td><td>Cordless · no mains</td><td>Head-unit seal failure</td><td class="n">$7.50</td></tr>
+          <tr><td><a href="#p-pico">Wacaco Picopresso</a></td><td>Hong Kong</td><td class="n">$129.90</td><td class="n">350 g</td><td>Manual · no mains</td><td>Body too hot to hold</td><td class="n">$5.85</td></tr>
+          <tr><td><a href="#p-cup">Moccamaster Cup-One</a></td><td>Netherlands</td><td class="n">$260</td><td class="n">1.77 kg</td><td>120 V · 1200 W</td><td>Drain hole clogs</td><td class="n">$11.70</td></tr>
+          <tr><td><a href="#p-c40">Comandante C40 MK4</a></td><td>Germany</td><td class="n">€259 <small>(sold out)</small></td><td class="n">unpublished</td><td>Manual · no mains</td><td>Click-count adjustment</td><td class="n">~$14.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Average commission per device sale at these prices: <b class="num">$10.18</b>. That number is the whole argument for the next section.</p>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap">
+    <div class="shead"><h2>Track B — software that pays every month</h2><span class="tag">recurring, terms published</span></div>
+    <p class="sdek">A $200 grinder pays about $9, once. A $47/month subscription pays a share of every payment, for as long as the customer stays. Five programs below publish their rate, cookie and payout terms on their own pages; the numbers are copied from those pages, not from affiliate blogs. The full price comparison for funnel stacks — systeme.io against ClickFunnels, Kajabi and Mailchimp + Linktree — is on <a href="systeme_vs.html">its own page</a>.</p>
+
+    <div class="saas">
+
+      <div class="s-card">
+        <h3>systeme.io</h3>
+        <div class="pmeta" style="margin:0 0 8px"><span class="pill">funnels · no-code</span></div>
+        <div class="s-rate"><span class="big">60%</span><small>lifetime recurring, no cap</small></div>
+        <table class="kv">
+          <tr><th>Attribution</th><td>Lifetime (lead stays tagged, no cookie expiry)</td></tr>
+          <tr><th>Cookie</th><td>None by design — "last-cookie model", permanent</td></tr>
+          <tr><th>Payout</th><td>Monthly on the 10th · PayPal or wire</td></tr>
+          <tr><th>Minimum</th><td>$30</td></tr>
+          <tr><th>Approval</th><td>None — free account issues an ID immediately</td></tr>
+          <tr><th>ToS</th><td>No brand bidding; no self-referral</td></tr>
+        </table>
+        <div class="s-math">Webinar plan $47/mo × 60% = <b>$28.20 per customer, every month</b>. Ten of them = <b>$282/mo</b>, indefinitely.</div>
+        <div class="cfoot" style="margin-top:12px">
+          <a class="btn buy" data-systeme href="https://systeme.io/?sa=sa0288393428b2fb2ddc257ce9c1645f78df97ce6d" target="_blank" rel="sponsored nofollow noopener">Start free on systeme.io <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="s-card">
+        <h3>Kit (formerly ConvertKit)</h3>
+        <div class="pmeta" style="margin:0 0 8px"><span class="pill">email · creators</span></div>
+        <div class="s-rate"><span class="big">50%</span><small>first 12 months, then 10%</small></div>
+        <table class="kv">
+          <tr><th>Payout tail</th><td>10% recurring for life once you refer 10+ paying customers in a year</td></tr>
+          <tr><th>Cookie</th><td>90 days</td></tr>
+          <tr><th>Payout</th><td>PartnerStack · Stripe, PayPal or direct deposit · $5 minimum, ~13th monthly</td></tr>
+          <tr><th>Hold</th><td>31 days for refunds</td></tr>
+          <tr><th>Public plans</th><td>Creator $39/mo · Pro $79/mo (up to 1,000 subscribers)</td></tr>
+          <tr><th>Approval</th><td>Human review, 2–3 business days</td></tr>
+        </table>
+        <div class="s-math">Creator × 50% = <b>$19.50/mo for 12 months</b> ($234 year one), then <b>$3.90/mo</b> if you qualify for the tail.</div>
+      </div>
+
+      <div class="s-card">
+        <h3>beehiiv</h3>
+        <div class="pmeta" style="margin:0 0 8px"><span class="pill">newsletters</span></div>
+        <div class="s-rate"><span class="big">50%</span><small>12 months, tiers to 60%</small></div>
+        <table class="kv">
+          <tr><th>Attribution</th><td>First-click · 60-day cookie, lead can convert later</td></tr>
+          <tr><th>Payout</th><td>Dub Partners · 15th monthly, prior month's earnings</td></tr>
+          <tr><th>Cap</th><td>$15,000 commission per referred customer</td></tr>
+          <tr><th>Public plans</th><td>Lite $59/mo · Pro $109/mo (monthly billing, 1,000 subscribers)</td></tr>
+          <tr><th>Referral perk</th><td>Your readers get 14-day trial + 20% off for 3 months</td></tr>
+          <tr><th>ToS</th><td>No self-referral; FTC disclosure required by the program itself</td></tr>
+        </table>
+        <div class="s-math">Pro × 50% = <b>$54.50/mo for 12 months</b>. At 60% tier, <b>$65.40/mo</b>.</div>
+      </div>
+
+      <div class="s-card">
+        <h3>Teachable</h3>
+        <div class="pmeta" style="margin:0 0 8px"><span class="pill">courses</span></div>
+        <div class="s-rate"><span class="big">30%</span><small>recurring, first 12 months</small></div>
+        <table class="kv">
+          <tr><th>Cookie</th><td>30 days — the shortest on this page</td></tr>
+          <tr><th>Coverage</th><td>Tracks all of teachable.com, not one landing page</td></tr>
+          <tr><th>Payout</th><td>PartnerStack</td></tr>
+          <tr><th>Public plans</th><td>Builder $89/mo · Growth $189/mo (monthly billing)</td></tr>
+          <tr><th>Approval</th><td>2–3 business days</td></tr>
+          <tr><th>Note</th><td>Program states its partners average ~$450/month</td></tr>
+        </table>
+        <div class="s-math">Builder × 30% = <b>$26.70/mo for 12 months</b> ($320 year one) per referral.</div>
+      </div>
+
+      <div class="s-card">
+        <h3>Framer</h3>
+        <div class="pmeta" style="margin:0 0 8px"><span class="pill">website builder</span></div>
+        <div class="s-rate"><span class="big">50%</span><small>first 12 months of subscription</small></div>
+        <table class="kv">
+          <tr><th>Cookie</th><td>90 days (terms, §1.2)</td></tr>
+          <tr><th>Payout</th><td>Monthly via Stripe, paid two months in arrears</td></tr>
+          <tr><th>Minimum</th><td>US$200 accrued — the highest here</td></tr>
+          <tr><th>Public plans</th><td>Basic $10/mo · Pro $30/mo (yearly billing; monthly billing is higher)</td></tr>
+          <tr><th>Restrictions</th><td>No coupon/cashback sites, no brand bidding, new users only</td></tr>
+          <tr><th>Governing law</th><td>Netherlands</td></tr>
+        </table>
+        <div class="s-math">Pro × 50% = <b>$15/mo for 12 months</b> ($180 year one). Small tickets, but a $200 floor means you need ~14 Pro referrals to get paid at all.</div>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <h4>The disclosure is the program's own rule, not just ours</h4>
+      <p>beehiiv's partner terms and Podia's affiliate terms both require an FTC-compliant disclosure. Amazon requires its own sentence. If a page like this one earns from three networks, it needs one visible disclosure that covers all of them — above the first link, not in a footer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="money">
+  <div class="wrap">
+    <div class="shead"><h2>What it actually takes to reach $1,000 a month</h2><span class="tag">arithmetic, not forecasts</span></div>
+    <p class="sdek">Every figure below is division. The assumptions are stated so you can reject them; none of them are measured for this site, because this site has no traffic yet.</p>
+
+    <div class="two" style="gap:26px">
+      <div>
+        <h3 style="font-size:16.5px;margin-bottom:10px">Track A — devices</h3>
+        <table class="kv" style="font-size:13.5px">
+          <tr><th>Average order value</th><td class="num">$251.53</td></tr>
+          <tr><th>Commission at 4.5% (Kitchen)</th><td class="num">$10.18 per sale</td></tr>
+          <tr><th>Outbound click rate (assumed)</th><td class="num">6%</td></tr>
+          <tr><th>Purchase rate (assumed)</th><td class="num">2.5%</td></tr>
+          <tr><th>Sales needed for $1,000/mo</th><td class="num">98</td></tr>
+          <tr><th>Clicks needed</th><td class="num">3,920</td></tr>
+          <tr><th><b>Monthly sessions needed</b></th><td class="num"><b>≈65,300</b></td></tr>
+        </table>
+        <p class="note">That is the honest shape of $9-a-sale affiliate income. It is a traffic business, and it takes months of publishing before the first $100.</p>
+      </div>
+      <div>
+        <h3 style="font-size:16.5px;margin-bottom:10px">Track B — software</h3>
+        <table class="kv" style="font-size:13.5px">
+          <tr><th>systeme.io Unlimited ($97)</th><td class="num">18 referrals → $1,047/mo</td></tr>
+          <tr><th>systeme.io Webinar ($47)</th><td class="num">36 referrals → $1,015/mo</td></tr>
+          <tr><th>beehiiv Pro ($109)</th><td class="num">19 referrals → $1,035/mo</td></tr>
+          <tr><th>Kit Creator ($39)</th><td class="num">52 referrals → $1,014/mo</td></tr>
+          <tr><th>Teachable Growth ($189)</th><td class="num">18 referrals → $1,020/mo</td></tr>
+          <tr><th>Framer Pro ($30)</th><td class="num">67 referrals → $1,005/mo</td></tr>
+        </table>
+        <p class="note">One retained systeme.io Unlimited customer is worth about <b>5.7 device sales</b> — every month, for as long as they stay. That is why Track B carries the compounding.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>The gate nobody mentions</h4>
+      <p>Amazon will not keep an unproven account: you need <b>three qualifying sales within 180 days</b> of applying, personal orders excluded, and the site is reviewed for at least ~10 pieces of original content. Start the application only when the page can plausibly produce those three sales — the $129.90 Picopresso is the cheapest route to the first one.</p>
+      <p>Payment timing compounds the wait: Amazon pays roughly <b>60 days after the month ends</b>, with a $10 direct-deposit threshold. Software networks pay faster but hold refunds (Kit: 31 days; Framer: two months in arrears).</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap prose">
+    <div class="shead"><h2>Method, and what this page does not know</h2><span class="tag">9 Dec 2026</span></div>
+
+    <h3>How each number was obtained</h3>
+    <ul>
+      <li><b>Prices, weights, dimensions, watts and volts</b> were read from the manufacturer's own product page on 9 December 2026 and recorded with that page's URL (linked in every card). Where a field is absent from the page — Opus 2 volts, C40 weight and dimensions — the card says so instead of filling the gap.</li>
+      <li><b>Stock state</b> is the brand store's state on that date. The Comandante C40 was sold out at brand price and available at US retail the same day.</li>
+      <li><b>Owner complaints</b> are drawn from aggregated owner verdicts (138 Opus, 188 Ode, 113 C40 scored verdicts), enthusiast forums (Home-Barista threads on the Ode, the Picopresso and the Cup-One), and storefront review themes. Each is attributed in the card. Where the complaint corpus belongs to a predecessor model — the Opus 1 body shared with Opus 2 — the card says that too.</li>
+      <li><b>Affiliate terms</b> come from the programs' own pages: Amazon's Commission Income Statement and help pages, kit.com/affiliate, beehiiv's partner pages, teachable.com/partners, framer.com/legal/affiliates, systeme.io/affiliate-program. Rates change; the check date is the only guarantee.</li>
+      <li><b>Commission estimates</b> are price × category rate. They assume the purchase qualifies, is not returned, and is not attributed elsewhere — all of which fail in real life.</li>
+    </ul>
+
+    <h3>What this page deliberately does not do</h3>
+    <ul>
+      <li><b>No Amazon prices.</b> The Associates agreement restricts cached Amazon prices, so Amazon appears only as a link destination.</li>
+      <li><b>No review scores.</b> A number out of five hides the only thing that matters: which specific thing broke, for how many people.</li>
+      <li><b>No "best" badge.</b> The seven devices are chosen for a $129–$400 band and a real spec sheet; there is no single winner across coffee, desk and kitchen.</li>
+      <li><b>No trackers, no cookies, no fonts from a CDN.</b> This page makes zero third-party requests. Outbound clicks carry an affiliate tag and nothing else.</li>
+    </ul>
+
+    <h3>Disclosure and legal notes</h3>
+    <ul>
+      <li><b>US (FTC):</b> the disclosure above the first link states that we earn a commission, clearly and before any link. As an Amazon Associate we earn from qualifying purchases.</li>
+      <li><b>UK / EU:</b> outbound commercial links are marked <code>rel="sponsored"</code>; the disclosure is visible without interaction, per the CAP Code and the Omnibus rules on ranking transparency.</li>
+      <li><b>Korea:</b> 경제적 이해관계 disclosure appears in the first screen of the page, as required for 추천·보증 content under the Fair Trade Commission's guidelines.</li>
+      <li><b>Ranking independence:</b> commission rates differ by more than 10× across this list ($5.25 to $65/month), and the order of the page does not follow them. The cheapest commission on the page is the keyboard; it is listed third because it is the only desk device here.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>VoltBench</h5>
+        <p style="margin:0 0 8px">Spec sheets and owner complaints for gear that costs more than it should. Prices re-checked by script; wrong numbers get fixed, not defended.</p>
+        <p style="margin:0">Editorial contact: <a href="mailto:editor@voltbench.com">editor@voltbench.com</a></p>
+      </div>
+      <div>
+        <h5>On this page</h5>
+        <p style="margin:0"><a href="#gear">Devices (7)</a><br><a href="#matrix">Comparison matrix</a><br><a href="#software">Software (5)</a><br><a href="#money">Income arithmetic</a><br><a href="#method">Method</a></p>
+        <p style="margin:10px 0 0"><a href="systeme_vs.html">Separate page: systeme.io vs ClickFunnels, Kajabi, Mailchimp + Linktree &rarr;</a></p>
+      </div>
+      <div>
+        <h5>Standards</h5>
+        <p style="margin:0">No paid placement. No affiliate data sold. No analytics on this page. Affiliate links are marked <code style="font-size:11.5px">rel="sponsored"</code> and open in a new tab.</p>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <p style="margin:0;font-size:12px">© 2026 VoltBench. Prices verified 9 December 2026 and subject to change. Product names and marks belong to their owners; this site is independent and not endorsed by them.</p>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   AFFILIATE SLOTS — the only place a tag needs to be entered.
+   Replace "AFF_TAG" with your real IDs, save, deploy. Nothing else.
+   amazon : Amazon Associates tag, e.g. "voltbench-20"
+   brand  : a template for brand-network deep links, e.g.
+            "https://fellow.sjv.io/c/123456/789/1011?u={url}"
+            ({url} is replaced with the product's own URL)
+   ------------------------------------------------------------------ */
+const AFF = {
+  amazon:  "AFF_TAG",
+  brand:   "AFF_TAG",
+  systeme: "sa0288393428b2fb2ddc257ce9c1645f78df97ce6d"
+};
+
+(function () {
+  // systeme.io: append ?sa= affiliate ID
+  if (AFF.systeme && AFF.systeme !== "AFF_TAG") {
+    document.querySelectorAll("a[data-systeme]").forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        u.searchParams.set("sa", AFF.systeme);
+        a.href = u.toString();
+        a.setAttribute("data-tagged", "1");
+      } catch (e) { /* leave link as-is */ }
+    });
+  }
+
+  // Amazon: append the tag to a plain product-search deep link.
+  if (AFF.amazon && AFF.amazon !== "AFF_TAG") {
+    document.querySelectorAll("a[data-amazon]").forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        u.searchParams.set("tag", AFF.amazon);
+        a.href = u.toString();
+        a.setAttribute("data-tagged", "1");
+      } catch (e) { /* leave the untagged link */ }
+    });
+  }
+
+  // Brand networks: wrap the official product link in the tracking template.
+  if (AFF.brand && AFF.brand !== "AFF_TAG") {
+    document.querySelectorAll("a[data-brand]").forEach(function (a) {
+      a.href = AFF.brand.replace("{url}", encodeURIComponent(a.getAttribute("data-brand")));
+      a.setAttribute("rel", "sponsored nofollow noopener");
+      a.setAttribute("data-tagged", "1");
+    });
+    // Any brand source link can opt in with data-brand="<product url>".
+  }
+
+  // Category filter
+  var chips = document.querySelectorAll(".chip");
+  var cards = document.querySelectorAll(".card[data-cat]");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var f = chip.getAttribute("data-filter");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      cards.forEach(function (card) {
+        var show = (f === "all" || card.getAttribute("data-cat") === f);
+        card.classList.toggle("hide", !show);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
