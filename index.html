@@ -97,6 +97,19 @@ section+section{border-top:1px solid var(--line)}
 .chip:hover{border-color:var(--ink-3)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
+/* compare hub — the seven pages, linked as one site */
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.hub-card{display:block;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);
+  padding:16px 18px 15px;text-decoration:none}
+.hub-card:hover{border-color:var(--ink-3);background:var(--paper-2)}
+.hub-card:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.hub-card b{display:block;font-size:15.5px;margin:5px 0 6px;letter-spacing:-.01em}
+.hub-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
+.hub-d{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.hub-go{display:block;margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.hub-card:hover .hub-go{color:var(--signal)}
+@media (max-width:560px){.hub{grid-template-columns:1fr}}
+
 /* product card */
 .grid{display:grid;gap:18px}
 .card{border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden}
@@ -213,6 +226,7 @@ footer a:hover{text-decoration:underline}
       <a href="#software">Software</a>
       <a href="#money">The math</a>
       <a href="calculator.html">Cost calculator</a>
+      <a href="#compare">All 7 pages</a>
       <a href="#method">Method</a>
     </nav>
   </div>
@@ -236,6 +250,55 @@ footer a:hover{text-decoration:underline}
     <div><b class="num">4 of 7</b>voltage-agnostic (no mains power)</div>
     <div><b class="num">4.5%</b>Amazon commission, Kitchen category</div>
     <div><b class="num">60%</b>highest verified recurring SaaS rate</div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="shead">
+      <h2>The seven pages, in one map</h2>
+      <span class="tag">calculators &amp; 2026 comparisons</span>
+    </div>
+    <p class="sdek">VoltBench is one site, not seven loose pages: every page below links the other six, and they all read their numbers from the same December 2026 price check. Start with whichever question you actually have — what a stack costs over a year, how one vendor compares with another, or the three-minute version of the switch.</p>
+
+    <div class="hub">
+      <a class="hub-card" href="calculator.html">
+        <span class="hub-k">Calculator</span>
+        <b>12-month cost calculator</b>
+        <span class="hub-d">Enter subscribers, funnels and courses; it returns the cheapest plan each vendor's published limits allow, monthly and annual side by side.</span>
+        <span class="hub-go">Open the calculator &rarr;</span>
+      </a>
+      <a class="hub-card" href="systeme_vs.html">
+        <span class="hub-k">Comparison</span>
+        <b>systeme.io vs ClickFunnels, Kajabi, Mailchimp + Linktree</b>
+        <span class="hub-d">Four stacks, four published price lists, one table — including the case where systeme.io is not the cheapest answer.</span>
+        <span class="hub-go">Read the full comparison &rarr;</span>
+      </a>
+      <a class="hub-card" href="clickfunnels-alternative-2026.html">
+        <span class="hub-k">2026 pricing</span>
+        <b>ClickFunnels alternative: $970–$2,970 a year</b>
+        <span class="hub-d">Launch, Scale and Optimize at their own 2026 prices, next to the free tier and the $17 plan that covers most first funnels.</span>
+        <span class="hub-go">Compare the yearly totals &rarr;</span>
+      </a>
+      <a class="hub-card" href="kajabi-alternative-2026.html">
+        <span class="hub-k">2026 pricing</span>
+        <b>Kajabi alternative: courses and email without the stack</b>
+        <span class="hub-d">What Kajabi's $179–$499 plans actually cover, which part a course launch uses, and what the same course costs on the plans that start at $0.</span>
+        <span class="hub-go">Compare the plans &rarr;</span>
+      </a>
+      <a class="hub-card" href="stan-store-alternative-2026.html">
+        <span class="hub-k">2026 pricing</span>
+        <b>Stan Store alternative for creators</b>
+        <span class="hub-d">The link-in-bio shop across its plans and fees, against a funnel + email setup you can run on a free tier.</span>
+        <span class="hub-go">See the fee math &rarr;</span>
+      </a>
+      <a class="hub-card" href="share_funnel.html">
+        <span class="hub-k">Free guide</span>
+        <b>3-page funnel blueprint + 30-minute switch</b>
+        <span class="hub-d">The copy, the three pages and the migration order — including the domain and double-opt-in steps that break a list move.</span>
+        <span class="hub-go">Get the blueprint &rarr;</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -842,11 +905,12 @@ footer a:hover{text-decoration:underline}
       <div>
         <h5>On this page</h5>
         <p style="margin:0"><a href="#gear">Devices (7)</a><br><a href="#matrix">Comparison matrix</a><br><a href="#software">Software (5)</a><br><a href="#money">Income arithmetic</a><br><a href="#method">Method</a></p>
-        <p style="margin:10px 0 0"><a href="systeme_vs.html">Separate page: systeme.io vs ClickFunnels, Kajabi, Mailchimp + Linktree &rarr;</a><br><a href="calculator.html">12-month cost calculator &rarr;</a><br><a href="share_funnel.html">Free funnel blueprint + 30-minute switch guide &rarr;</a></p>
+        <p style="margin:10px 0 0"><a href="systeme_vs.html">systeme.io vs ClickFunnels, Kajabi, Mailchimp + Linktree &rarr;</a><br><a href="calculator.html">12-month cost calculator &rarr;</a><br><a href="share_funnel.html">Free funnel blueprint + 30-minute switch guide &rarr;</a><br><a href="clickfunnels-alternative-2026.html">ClickFunnels alternative 2026 &rarr;</a><br><a href="kajabi-alternative-2026.html">Kajabi alternative 2026 &rarr;</a><br><a href="stan-store-alternative-2026.html">Stan Store alternative 2026 &rarr;</a></p>
       </div>
       <div>
         <h5>Standards</h5>
         <p style="margin:0">No paid placement. No affiliate data sold. No analytics on this page. Affiliate links are marked <code style="font-size:11.5px">rel="sponsored"</code> and open in a new tab.</p>
+        <p style="margin:10px 0 0;font-size:12px">Elsewhere, unrelated: Seoul 2026 travel packs at <a href="https://seoulyou.gumroad.com/" target="_blank" rel="noopener">seoulyou.gumroad.com</a> — no commission from this page.</p>
       </div>
     </div>
     <div class="rule"></div>
