@@ -174,7 +174,9 @@ table.matrix td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 table.matrix tr:last-child td{border-bottom:0}
 
 /* saas */
+/* min() keeps the 300px card from forcing a 320px phone wider than the screen */
 .saas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.saas{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .s-card{border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;background:var(--paper)}
 .s-card h3{font-size:17px;margin-bottom:4px}
 .s-rate{display:flex;align-items:baseline;gap:8px;margin:10px 0 12px}
