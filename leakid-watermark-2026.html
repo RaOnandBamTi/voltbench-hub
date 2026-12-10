@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What an invisible watermark survives: LeakID measured, 2026 | VoltBench</title>
+  <meta name="description" content="One 1,200×1,600 photo, ten known buyers, and the transforms that really happen to a leaked file. JPEG q85 to q20, 0.75×, 0.50×, 3%, 5% and 10% crops, a 1.5× upscale, a 90° rotation, and the two transforms that break it. Measured on the shipped LeakID engine on 10 December 2026." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://raonandbamti.github.io/voltbench-hub/leakid-watermark-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What an invisible watermark survives: LeakID measured" />
+  <meta property="og:description" content="JPEG down to q20, 0.5× downscale, 10% crop, 1.5× upscale, 90° rotation: identified. 0.6× with a messenger re-compress: not identified. The numbers, including the failures." />
+  <meta property="og:url" content="https://raonandbamti.github.io/voltbench-hub/leakid-watermark-2026.html" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 56px; color: #111; line-height: 1.6; background: #fff; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 18px 0 12px; letter-spacing: -0.01em; }
+    h2 { font-size: 20px; margin: 36px 0 10px; }
+    h3 { font-size: 16px; margin: 22px 0 6px; }
+    p, li { font-size: 16px; }
+    nav { font-size: 14px; color: #666; border-bottom: 1px solid #e5e5e5; padding-bottom: 14px; }
+    nav a { color: #111; text-decoration: none; border-bottom: 1px solid #111; }
+    a { color: #111; }
+    .lede { font-size: 17px; color: #333; }
+    .rule { border-top: 1px solid #111; margin: 8px 0 0; }
+    .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e5e5; margin: 16px 0; }
+    table { width: 100%; min-width: 520px; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ececec; padding: 9px 12px; text-align: left; font-size: 14.5px; }
+    th { background: #fafafa; font-weight: 600; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.fail td { background: #fbfbfb; color: #333; }
+    .ok { font-weight: 600; }
+    .no { font-weight: 600; }
+    .cta { display: inline-block; background: #111; color: #fff; padding: 13px 20px; border-radius: 2px; text-decoration: none; font-weight: 600; margin: 8px 10px 0 0; }
+    .cta.sec { background: #fff; color: #111; border: 1px solid #111; }
+    .box { border: 1px solid #111; padding: 18px 20px; margin: 22px 0; }
+    .fine { font-size: 13px; color: #555; line-height: 1.65; }
+    code { font-size: 13.5px; background: #f4f4f4; padding: 1px 5px; }
+    ul, ol { padding-left: 20px; }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 12px; }
+    dd { margin: 2px 0 0; color: #333; }
+    @media (max-width: 520px) {
+      body { padding: 20px 14px 44px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      .cta { display: block; text-align: center; margin-right: 0; }
+      .tablewrap { border: 0; overflow: visible; }
+      table { min-width: 0; display: block; }
+      thead { display: none; }
+      tbody { display: block; }
+      tr { display: block; border: 1px solid #e5e5e5; margin: 10px 0; padding: 4px 0; }
+      td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 12px; text-align: right; }
+      td:first-child { font-weight: 600; padding-top: 9px; }
+      td:last-child { padding-bottom: 9px; }
+      td[data-label]::before { content: attr(data-label); color: #777; font-weight: 400; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="./">VoltBench</a> · <a href="calculator.html">Calculator</a> · <a href="mor-break-even-paddle-vs-stripe-managed-2026.html">Paddle vs Stripe</a> · <a href="leakid-watermark-2026.html">LeakID</a></nav>
+
+  <h1>What an invisible watermark survives: LeakID, measured</h1>
+  <p class="lede">Every leak-tracing product says the same sentence — it survives re-compression, resizing and cropping. This page is the test instead: one photo, ten known buyers, the transforms that actually happen to a leaked file, and the two that break the mark.</p>
+  <p class="fine">Run on 10 December 2026 against the engine that ships in LeakID's backend (<code>leakid_engine.py</code>): 8×8-pixel cells, ±3.6/255 luminance, a ±1 chip per cell from <code>HMAC-SHA256(master key, "leakid:chip:v1:" + buyer token)</code>, 128-pixel tile period. Python 3, numpy 2.5.4, Pillow 13.0.0. Script and JSON output kept with the release notes.</p>
+  <div class="rule"></div>
+
+  <h2>What it does, in four lines</h2>
+  <ol>
+    <li>You seal an image for a named recipient. The seal is invisible: 35.98 dB PSNR on the test photo, which is below the point where a flat sky shows banding.</li>
+    <li>You send the sealed file. Nothing is stored on a server: the seal is computed from a key that never leaves the server, and the recipient's name stays in your browser.</li>
+    <li>A copy turns up somewhere. You upload it.</li>
+    <li>LeakID answers with the recipient, the correlation <code>r</code> and a <code>z</code> score, plus a signed receipt (timestamp, dimensions, HMAC). The score is compared against decoy keys run through the same search on the same image — a busy photo cannot fake a match.</li>
+  </ol>
+  <p>The question this page answers is the boring one: which of those steps still works after someone re-saves the file.</p>
+
+  <h2>The test</h2>
+  <p>One 1,200×1,600 photograph, sealed for a recipient called <em>buyer-04</em>. The detection was given ten known buyers as candidates (a normal per-seller ledger) and asked which one the copy belonged to; it did not know which copy it was looking at. An eleventh case is the same photo never sealed at all. Each row is a separate encode → detect run; the seconds column is the wall-clock time of the whole search on a laptop CPU, not a GPU.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Copy of the sealed file</th><th>Answer</th><th class="num">r</th><th class="num">z</th><th class="num">sec</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Copy">PNG, lossless</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4386</td><td class="num" data-label="z">27.84</td><td class="num" data-label="sec">2.4</td></tr>
+        <tr><td data-label="Copy">JPEG q85</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4385</td><td class="num" data-label="z">27.93</td><td class="num" data-label="sec">2.3</td></tr>
+        <tr><td data-label="Copy">JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4376</td><td class="num" data-label="z">27.42</td><td class="num" data-label="sec">2.3</td></tr>
+        <tr><td data-label="Copy">JPEG q35</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4361</td><td class="num" data-label="z">27.54</td><td class="num" data-label="sec">2.4</td></tr>
+        <tr><td data-label="Copy">JPEG q20</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4296</td><td class="num" data-label="z">27.25</td><td class="num" data-label="sec">2.3</td></tr>
+        <tr><td data-label="Copy">0.75× downscale + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4414</td><td class="num" data-label="z">29.46</td><td class="num" data-label="sec">3.6</td></tr>
+        <tr><td data-label="Copy">0.50× downscale + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4149</td><td class="num" data-label="z">40.93</td><td class="num" data-label="sec">3.3</td></tr>
+        <tr><td data-label="Copy">600×800 half size, no JPEG</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4349</td><td class="num" data-label="z">39.83</td><td class="num" data-label="sec">3.3</td></tr>
+        <tr><td data-label="Copy">3% crop + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4302</td><td class="num" data-label="z">28.17</td><td class="num" data-label="sec">2.4</td></tr>
+        <tr><td data-label="Copy">5% crop + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.3576</td><td class="num" data-label="z">29.77</td><td class="num" data-label="sec">2.3</td></tr>
+        <tr><td data-label="Copy">10% crop + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4510</td><td class="num" data-label="z">26.07</td><td class="num" data-label="sec">2.6</td></tr>
+        <tr><td data-label="Copy">Off-grid crop (no resize), PNG</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.3656</td><td class="num" data-label="z">26.52</td><td class="num" data-label="sec">2.1</td></tr>
+        <tr><td data-label="Copy">1.5× upscale + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.3458</td><td class="num" data-label="z">36.36</td><td class="num" data-label="sec">1.4</td></tr>
+        <tr><td data-label="Copy">90° rotation + JPEG q65</td><td data-label="Answer" class="ok">buyer-04</td><td class="num" data-label="r">0.4376</td><td class="num" data-label="z">27.34</td><td class="num" data-label="sec">11.1</td></tr>
+        <tr><td data-label="Copy">A different buyer's own copy (buyer-07), q65</td><td data-label="Answer" class="ok">buyer-07</td><td class="num" data-label="r">0.4280</td><td class="num" data-label="z">23.33</td><td class="num" data-label="sec">2.4</td></tr>
+        <tr class="fail"><td data-label="Copy">0.60× downscale + JPEG q60 (messenger-sized)</td><td data-label="Answer" class="no">not identified</td><td class="num" data-label="r">0.0869</td><td class="num" data-label="z">1.61</td><td class="num" data-label="sec">2.1</td></tr>
+        <tr class="fail"><td data-label="Copy">0.40× downscale + JPEG q65</td><td data-label="Answer" class="no">not identified</td><td class="num" data-label="r">0.1519</td><td class="num" data-label="z">4.89</td><td class="num" data-label="sec">1.2</td></tr>
+        <tr class="fail"><td data-label="Copy">Never sealed (same photo, q65)</td><td data-label="Answer" class="no">not identified</td><td class="num" data-label="r">0.0616</td><td class="num" data-label="z">7.61</td><td class="num" data-label="sec">4.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">A match needs both conditions: <code>r ≥ max(0.09, 1.45 × the best decoy key on the same image)</code> and <code>z ≥ 6</code>. The last row is the reason both exist: a never-sealed photo scored z = 7.61 — it would have passed a z-only test — and was rejected by the r floor. Fewer false accusations, at the cost of dropping the smallest files.</p>
+
+  <h2>Where the line is</h2>
+  <ul>
+    <li><strong>Compression is not the enemy.</strong> q85 to q20 moved r from 0.4385 to 0.4296 — nine thousandths. The reason is where the mark lives: one value per 8×8 cell rides the local luminance, and JPEG keeps the DC term of every block even at q20.</li>
+    <li><strong>Resampling is.</strong> 0.5× still identifies (r 0.4149); 0.6× with a q60 re-compress does not (r 0.0869, z 1.61); 0.4× lands at z 4.89 and is refused. The interesting part is that the failure is gradual — the mark is still in that file, and a search over more scales gets closer, but "closer" is not evidence, so LeakID says no.</li>
+    <li><strong>Crops cost less than you think, at the edges.</strong> A 10% crop kept r 0.4510, because the 128-pixel tile repeats across the frame and the search finds the phase. A crop that removes a full tile's worth of edge is the case to test before relying on it.</li>
+    <li><strong>Rotation costs time, not accuracy.</strong> 90° took 11.1 s against 2.3 s, because a failed pass is retried on three rotations before it gives up.</li>
+  </ul>
+
+  <div class="box">
+    <h3 style="margin-top:0">What this page does not claim</h3>
+    <ul style="margin-bottom:0">
+      <li>Not tested: a photograph of a screen at an angle, or a synthetic re-render. The mark lives in the pixel grid of the image; a new optical capture is a different file, and nothing here was measured against one.</li>
+      <li>One photo, one run, one engine build. Numbers move a little with image content — a flat sky carries the mark better than dense texture.</li>
+      <li>Every transform above is applied to a file someone already has. None of it makes a file impossible to trace-free; it makes the traced answer defensible.</li>
+    </ul>
+  </div>
+
+  <h2>Try it, and the paid tier</h2>
+  <p>The browser app seals and traces without an account: three free seals, and the recipient's name stays in your browser, not on the server. The Pro tier removes the cap and adds the signed audit receipt.</p>
+  <p><a class="cta" href="https://leakid-zero-knowledge-api.onrender.com/" target="_blank" rel="noopener">Open LeakID in the browser &rarr;</a><a class="cta sec" href="https://seoulyou.gumroad.com/l/leakid-pro" target="_blank" rel="noopener">LeakID Pro — US$9.99/month &rarr;</a></p>
+  <p class="fine">Pro is a monthly subscription: unlimited seals and traces, HMAC-SHA256 server-side keyed watermark, downloadable audit proof with timestamp and server signature, recipient names never leaving your browser, JPG and PNG, cancel anytime. Billed in US dollars through Gumroad; your bank may add a conversion fee. <strong>All sales final · verified technical-issue refunds only</strong> — if a seal or a trace fails on a file that meets the documented limits, that is what the refund covers.</p>
+
+  <h2>Questions people actually ask</h2>
+  <dl>
+    <dt>Can I remove the watermark if I know how it works?</dt>
+    <dd>The chip is <code>HMAC-SHA256(master key, token)</code>. The algorithm is public in the open backend; the master key is not, so you cannot compute which cells carry which sign, and you cannot forge a mark the server accepts.</dd>
+    <dt>Does the server keep my images?</dt>
+    <dd>No. The upload is decoded in memory, sealed, and returned as a PNG; nothing is written to disk or the database. What is stored is quota, the Pro licence and an anonymous event count — not the file, not the recipient name.</dd>
+    <dt>What happens to a file that is too small?</dt>
+    <dd>The 600×800 copy above still identified; at 480×640 (0.4×) the search stops finding enough cells to beat the decoys, and LeakID reports no match rather than a guess. Sealing refuses images under 96 px per side outright.</dd>
+    <dt>Does it work on PDFs?</dt>
+    <dd>The shipped web app takes JPG and PNG. A PDF page can be rasterised and sealed as an image, but PDF-native text is not watermarked by this build.</dd>
+  </dl>
+
+  <p class="fine" style="margin-top:26px">LeakID is published by us (SeoulYou), so the links above are not affiliate links and earn no commission. The measurement, the failure rows and the acceptance rule are ours to state plainly; buy the tier if it is useful, not because this page says so.</p>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "LeakID Pro — Forensic Leak Tracer",
+    "description": "Invisible per-recipient watermarking and leak tracing for images. 3 free seals in the browser; Pro adds unlimited seals and traces and a signed audit receipt.",
+    "brand": { "@type": "Brand", "name": "SeoulYou" },
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "USD",
+      "price": "9.99",
+      "availability": "https://schema.org/InStock",
+      "url": "https://seoulyou.gumroad.com/l/leakid-pro"
+    }
+  }
+  </script>
+<!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
+     No script, no cookie, no identifier — the count is a date, a page name and a number. -->
+<img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-lt-leakid&amp;ref=seo" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px">
+</body>
+</html>
