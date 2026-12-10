@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paddle vs Stripe Managed Payments 2026: $14.29 Break-Even | VoltBench</title>
+  <meta name="description" content="Paddle is 5% + $0.50 all-in; Stripe Managed Payments is 3.5% on top of 2.9% + $0.30, or 6.4% + $0.30. The break-even is $14.29. International cards, Stripe Billing and Gumroad's 12.9% + $0.80 compared." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://raonandbamti.github.io/voltbench-hub/mor-break-even-paddle-vs-stripe-managed-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Paddle vs Stripe Managed Payments: the Break-Even Is $14.29" />
+  <meta property="og:description" content="Two percentages and two fixed fees, solved exactly: below $14.29 Stripe is cheaper, above it Paddle. A calculator with Gumroad in the same frame." />
+  <meta property="og:url" content="https://raonandbamti.github.io/voltbench-hub/mor-break-even-paddle-vs-stripe-managed-2026.html" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 56px; color: #111827; line-height: 1.6; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 18px 0 12px; }
+    h2 { font-size: 20px; margin: 34px 0 10px; }
+    h3 { font-size: 16px; margin: 22px 0 6px; }
+    p, li { font-size: 16px; }
+    nav { font-size: 14px; color: #6b7280; }
+    nav a { color: #2563eb; text-decoration: none; }
+    a { color: #2563eb; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin: 20px 0; background: #f9fafb; }
+    .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; margin: 16px 0; }
+    table { width: 100%; min-width: 540px; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 11px 12px; text-align: left; font-size: 15px; }
+    th { background: #f3f4f6; white-space: nowrap; }
+    td.num { white-space: nowrap; }
+    .cta { display: inline-block; background: #111827; color: #fff; padding: 13px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 8px 10px 0 0; }
+    .cta.sec { background: #2563eb; }
+    .note { font-size: 13px; color: #4b5563; margin-top: 22px; }
+    .fine { font-size: 13px; color: #4b5563; }
+    ul, ol { padding-left: 20px; }
+    code { font-size: 14px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; word-break: break-word; }
+    .win { border-left: 4px solid #059669; background: #ecfdf5; padding: 12px 14px; border-radius: 8px; font-size: 15px; margin: 18px 0; }
+    .badge { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; vertical-align: middle; }
+    .calc { border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; background: #fff; margin: 18px 0; }
+    .calc label { font-size: 14px; font-weight: 600; display: block; }
+    .calc input[type="range"] { width: 100%; margin: 12px 0 2px; }
+    .calc .px { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .out div { border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #4b5563; }
+    .out b { display: block; font-size: 17px; color: #111827; font-variant-numeric: tabular-nums; }
+    .verdict { margin-top: 12px; font-size: 15px; }
+    @media (max-width: 480px) {
+      body { padding: 20px 14px 44px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      th, td { padding: 8px 10px; font-size: 14px; }
+      .cta { display: block; text-align: center; margin-right: 0; }
+      .tablewrap { border: 0; background: transparent; overflow: visible; }
+      table { min-width: 0; display: block; }
+      thead { display: none; }
+      tbody { display: block; }
+      tr { display: block; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; margin: 10px 0; padding: 4px 0; }
+      td { display: flex; justify-content: space-between; gap: 14px; border: 0; padding: 5px 14px; text-align: right; }
+      td:first-child { font-weight: 600; font-size: 15px; padding-top: 10px; }
+      td:last-child { padding-bottom: 10px; }
+      td + td { border-top: 1px dotted #e5e7eb; }
+      td[data-label]::before { content: attr(data-label); color: #6b7280; font-size: 13px; font-weight: 400; text-align: left; }
+      .out { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="./">VoltBench</a> · <a href="calculator.html">Calculator</a> · <a href="clickfunnels-launch-vs-systeme-io-2026.html">ClickFunnels</a> · <a href="kajabi-basic-vs-systeme-io-2026.html">Kajabi</a> · <a href="stan-store-vs-systeme-io-2026.html">Stan Store</a> · <a href="beehiiv-vs-systeme-io-4000-subs-2026.html">beehiiv</a> · <a href="mor-break-even-paddle-vs-stripe-managed-2026.html">Paddle vs Stripe</a></nav>
+
+  <h1>Paddle vs Stripe Managed Payments: the Break-Even Is $14.29</h1>
+  <p>Paddle charges 5% + 50¢ per checkout transaction and includes the merchant-of-record work: sales tax and VAT collection and remittance, fraud screening, chargebacks and buyer support. Stripe Managed Payments charges 3.5% on top of standard processing — 2.9% + 30¢ on a US domestic card — which together is <strong>6.4% + 30¢</strong>. The two lines cross at <strong>$14.29</strong>.</p>
+  <p>Rates read on 10 December 2026 from <a href="https://www.paddle.com/pricing" target="_blank" rel="noopener nofollow">paddle.com/pricing</a>, <a href="https://stripe.com/payments/pricing" target="_blank" rel="noopener nofollow">stripe.com/payments/pricing</a> and Stripe's Managed Payments pricing page. Both fees are charged on the transaction amount, and both vendors take nothing monthly.</p>
+
+  <div class="card">
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Route</th><th>Fee</th><th>On $9</th><th>On $29</th><th>On $99</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Paddle (MoR, all-in)</td><td class="num" data-label="Fee">5% + $0.50</td><td class="num" data-label="On $9">$0.95</td><td class="num" data-label="On $29">$1.95</td><td class="num" data-label="On $99">$5.45</td></tr>
+          <tr><td>Stripe Managed (US card)</td><td class="num" data-label="Fee">6.4% + $0.30</td><td class="num" data-label="On $9">$0.88</td><td class="num" data-label="On $29">$2.16</td><td class="num" data-label="On $99">$6.64</td></tr>
+          <tr><td>Stripe Managed (int'l card)</td><td class="num" data-label="Fee">7.9% + $0.30</td><td class="num" data-label="On $9">$1.01</td><td class="num" data-label="On $29">$2.59</td><td class="num" data-label="On $99">$8.12</td></tr>
+          <tr><td>Gumroad Direct</td><td class="num" data-label="Fee">12.9% + $0.80</td><td class="num" data-label="On $9">$1.96</td><td class="num" data-label="On $29">$4.54</td><td class="num" data-label="On $99">$13.57</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <a class="cta" href="https://kscan-app-oy5q.onrender.com/go/gumroad-fee-matrix?src=vb-lt&amp;page=vb-lt-mor-break-even" target="_blank" rel="noopener">Get the full fee matrix (US$9)</a>
+    <a class="cta sec" href="calculator.html">Compare platform costs</a>
+  </div>
+
+  <div class="calc">
+    <label for="price">Your product price, in US dollars</label>
+    <input type="range" id="price" min="1" max="200" value="9" step="1" />
+    <div class="px" id="px">$9</div>
+    <div class="out">
+      <div>Paddle<b id="f-paddle">$0.95</b><span id="k-paddle">you keep $8.05</span></div>
+      <div>Stripe Managed<b id="f-stripe">$0.88</b><span id="k-stripe">you keep $8.12</span></div>
+      <div>Gumroad Direct<b id="f-gumroad">$1.96</b><span id="k-gumroad">you keep $7.04</span></div>
+    </div>
+    <p class="verdict" id="verdict">Cheapest on fees: Stripe Managed Payments. The Paddle/Stripe line is $14.29 on a US card.</p>
+    <p class="fine" style="margin:8px 0 0">Domestic US card, no currency conversion, no Stripe Billing. Tax remittance is included in both MoR fees; the displayed price is treated as the fee base for all three.</p>
+  </div>
+
+  <h2>The arithmetic, once</h2>
+  <p>Let <code>p</code> be the price of one sale.</p>
+  <ul>
+    <li>Paddle: <code>0.05p + 0.50</code></li>
+    <li>Stripe Managed Payments: <code>0.064p + 0.30</code></li>
+  </ul>
+  <p>Set them equal: <code>0.064p + 0.30 = 0.05p + 0.50</code>, so <code>0.014p = 0.20</code>, and <code>p = $14.29</code>. Below that price Stripe is cheaper because its fixed fee is 20¢ lower; above it, Paddle's 1.4-point lower percentage wins and pulls away by 1.4¢ per dollar. On a $99 sale the difference is $1.19 in Paddle's favour — small. On a $9 sale it is 7¢ in Stripe's, which is also small. The decision at either end is rarely about the fee.</p>
+
+  <h2>Three conditions that move the line</h2>
+  <ul>
+    <li><strong>International cards.</strong> Stripe adds 1.5% on non-US cards, making it 7.9% + 30¢ and moving the break-even down to <strong>$6.90</strong>. If most of your buyers are outside the US, Paddle wins at almost every price.</li>
+    <li><strong>Subscriptions run through Stripe Billing.</strong> Billing adds 0.7% of volume, so the combined rate is 7.1% + 30¢ and the break-even falls to <strong>$9.52</strong>.</li>
+    <li><strong>Currency conversion.</strong> Another 1% where Stripe converts, 8.9% + 30¢, puts the break-even at <strong>$5.13</strong>.</li>
+  </ul>
+  <p>Paddle's page adds two conditions of its own: bespoke pricing for products under $10, and no listed surcharge for international cards — one percentage wherever the buyer is. That is the part the flat 5% + 50¢ is really buying.</p>
+
+  <h2>Where Gumroad sits</h2>
+  <p>Gumroad Direct is 10% + 50¢ plus card processing of 2.9% + 30¢: <strong>12.9% + 80¢</strong> in total on a direct sale, priced at the most expensive of the three at every price above zero. Its 30% Discover rate includes processing and is charged only when a new buyer finds you through the marketplace. So the premium is not a processing fee — it is a distribution fee, and the $20,000-a-month threshold that drops the platform fee to 5% + 50¢ (7.9% + 80¢ all-in) is where that trade starts to read differently.</p>
+  <p>Our own $9 workbooks are a fair example: Gumroad keeps $1.96, Stripe $0.88, Paddle $0.95 per sale. Gumroad is the only one of the three that also brings buyers — which is why the workbook still sells there.</p>
+
+  <h2>Choosing between them</h2>
+  <ol>
+    <li><strong>Price above $14.29, buyers mostly in the US, you want one invoice for tax:</strong> Paddle. The all-in rate is simpler to forecast than a stack of percentages.</li>
+    <li><strong>Price below $14.29, already on Stripe, eligible for Managed Payments:</strong> Stripe. It is 7–13¢ cheaper per $9 sale and you keep your existing checkout and reporting.</li>
+    <li><strong>You need buyers more than basis points:</strong> Gumroad, with eyes open about 12.9% + 80¢ on direct sales and 30% on Discover.</li>
+    <li><strong>Most buyers outside the US:</strong> Paddle, unless Stripe's local acquiring in those markets makes the 1.5% surcharge disappear.</li>
+  </ol>
+  <p class="fine">Two caveats worth checking on your own invoices: Stripe's Managed Payments eligibility is limited to digital goods sold through Stripe Checkout in supported countries, and neither vendor prints whether its percentage is applied to a tax-inclusive total. Model both as tax-inclusive until your first payout tells you otherwise.</p>
+
+  <p class="note">Disclosure: VoltBench publishes the fee workbooks linked above and earns the sale price, not a commission; there are no affiliate links to Paddle, Stripe or Gumroad on this page. Fees checked 10 December 2026 at paddle.com/pricing, stripe.com/payments/pricing, stripe.com/managed-payments/pricing and <a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener nofollow">Gumroad's fee article</a>. Rates change; confirm before you set a price.</p>
+
+  <script>
+  (function () {
+    var input = document.getElementById('price');
+    var px = document.getElementById('px');
+    var out = {
+      paddle: [document.getElementById('f-paddle'), document.getElementById('k-paddle')],
+      stripe: [document.getElementById('f-stripe'), document.getElementById('k-stripe')],
+      gumroad: [document.getElementById('f-gumroad'), document.getElementById('k-gumroad')]
+    };
+    var verdict = document.getElementById('verdict');
+    function money(n) { return '$' + n.toFixed(2); }
+    function render() {
+      var p = Number(input.value) || 0;
+      var fees = {
+        paddle: 0.05 * p + 0.50,
+        stripe: 0.064 * p + 0.30,
+        gumroad: 0.129 * p + 0.80
+      };
+      px.textContent = money(p);
+      out.paddle[0].textContent = money(fees.paddle);
+      out.paddle[1].textContent = 'you keep ' + money(p - fees.paddle);
+      out.stripe[0].textContent = money(fees.stripe);
+      out.stripe[1].textContent = 'you keep ' + money(p - fees.stripe);
+      out.gumroad[0].textContent = money(fees.gumroad);
+      out.gumroad[1].textContent = 'you keep ' + money(p - fees.gumroad);
+      var win = fees.stripe <= fees.paddle ? 'Stripe Managed Payments' : 'Paddle';
+      var note = p < 14.29 ? ' Below $14.29 Stripe wins on its 20¢ lower fixed fee.' : ' Above $14.29 Paddle wins on its lower percentage.';
+      verdict.textContent = 'Cheapest on fees: ' + win + '.' + note;
+    }
+    input.addEventListener('input', render);
+    render();
+  })();
+  </script>
+
+  <div class="card" style="margin-top:26px">
+    <strong>The rest of VoltBench</strong>
+    <p class="fine" style="margin:8px 0 0"><a href="./">The 7-device index</a> · <a href="systeme_vs.html">Full cost comparison</a> · <a href="calculator.html">12-month calculator</a> · <a href="share_funnel.html">3-page funnel + 30-minute switch</a></p>
+    <p class="fine" style="margin:6px 0 0"><strong>2026 comparisons</strong>: <a href="clickfunnels-alternative-2026.html">ClickFunnels $970–$2,970/yr</a> · <a href="kajabi-alternative-2026.html">Kajabi $1,716–$4,788/yr</a> · <a href="stan-store-alternative-2026.html">Stan Store</a> · <a href="clickfunnels-launch-vs-systeme-io-2026.html">Launch vs systeme.io</a> · <a href="kajabi-basic-vs-systeme-io-2026.html">Kajabi Basic vs systeme.io</a> · <a href="stan-store-vs-systeme-io-2026.html">Stan vs systeme.io</a> · <a href="beehiiv-vs-systeme-io-4000-subs-2026.html">beehiiv at 4,000 subs</a> · <a href="mor-break-even-paddle-vs-stripe-managed-2026.html">Paddle vs Stripe break-even</a></p>
+    <p class="fine" style="margin:6px 0 0"><strong>Our own workbooks</strong> if you want this math pre-built: <a href="https://kscan-app-oy5q.onrender.com/go/gumroad-pricing-engine?src=vb-lt&amp;page=vb-lt-mor-break-even" target="_blank" rel="noopener">Solo Agency Pricing &amp; Margin Engine (US$9)</a> &middot; <a href="https://kscan-app-oy5q.onrender.com/go/gumroad-fee-matrix?src=vb-lt&amp;page=vb-lt-mor-break-even" target="_blank" rel="noopener">MoR Fee, VAT &amp; Break-Even Matrix (US$9)</a> &middot; <a href="https://kscan-app-oy5q.onrender.com/go/gumroad-profit-stack?src=vb-lt&amp;page=vb-lt-mor-break-even" target="_blank" rel="noopener">both in one bundle (US$14, vs US$18 separately)</a>. VoltBench publishes them, so these are not affiliate links and earn us nothing on top of the sale price.</p>
+  </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Paddle or Stripe Managed Payments cheaper in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paddle charges 5% + $0.50 per transaction. Stripe Managed Payments charges 3.5% on top of 2.9% + $0.30 domestic card processing, which is 6.4% + $0.30 together. The break-even is $14.29: below it Stripe is cheaper, above it Paddle is. International cards add 1.5% on Stripe and move the break-even to $6.90."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the Paddle 5% + 50¢ fee include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Paddle is the merchant of record: the fee covers payment processing, global sales tax and VAT collection and remittance, fraud protection, chargebacks, buyer support and subscriptions. There is no monthly fee. Paddle offers bespoke pricing for products under $10."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does Gumroad take per sale?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gumroad charges 10% + $0.50 on direct sales plus 2.9% + $0.30 card processing, which is 12.9% + $0.80 in total. Sales through the Discover marketplace cost a flat 30%, which includes processing. After $20,000 in paid sales in a calendar month, new direct sales cost 5% + $0.50 instead of 10% + $0.50."
+        }
+      }
+    ]
+  }
+  </script>
+<!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
+     No script, no cookie, no identifier — the count is a date, a page name and a number. -->
+<img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-lt-mor-break-even&amp;ref=seo" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px">
+</body>
+</html>
