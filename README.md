@@ -1,6 +1,6 @@
 # VoltBench — platform costs, with the source and the date
 
-13 pages for 2026. Every price was read from the vendor's own page on the date shown, so you can
+15 pages for 2026. Every price was read from the vendor's own page on the date shown, so you can
 re-check it instead of trusting a blog post.
 
 - **The hub** — every comparison in one index
@@ -16,6 +16,8 @@ re-check it instead of trusting a blog post.
 - **Platform fee calculator** — your price in, three checkouts out
 - **Switch to systeme.io in 30 minutes** — the migration order, without losing subscribers
 - **LeakID, measured** — what an invisible watermark survives on a document and on a screen
+- **Bringing medicine into Korea** — NyQuil, Advil PM, EVE, Pabron, Sudafed and melatonin against the MFDS and Korea Customs notices, with the 6-pack rule that started on 12 November 2026
+- **LeakID for client files** — the B2B case: a copy re-compressed to 6% of its bytes still named its recipient at 99.9%, the control seal scored 0.0%, and where the trace stops
 
 Live: https://raonandbamti.github.io/voltbench-hub/?utm_source=github&utm_medium=repo_readme&utm_campaign=dec10_recovery&ref=github
 

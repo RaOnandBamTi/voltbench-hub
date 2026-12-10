@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-storage image &amp; PDF leak tracing without accounts, 2026 | VoltBench</title>
+  <meta name="description" content="A leaked quote, pitch deck or contract page turns up with no name on it. LeakID seals each copy for one recipient and traces the copy back: measured on 10 December 2026, a 94% smaller messenger copy with a 3% crop still identified its recipient at 99.9%, and the other seal on the same image scored 0.0%. No account, no stored file." />
+  <meta name="keywords" content="zero-storage leak tracing, image leak tracing without accounts, PDF leak tracing 2026, document leak tracing for agencies, forensic watermark freelance contract, LeakID, VoltBench, Raw Billions, K-Shelf 케이셸프, LeakID 리크아이디, 짠내극장 @pickleyouandme" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://raonandbamti.github.io/voltbench-hub/leakid-b2b-document-tracing-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Zero-storage leak tracing for client files, measured (2026)" />
+  <meta property="og:description" content="The copy that leaked had been re-compressed to 6% of its bytes and cropped 3%. It still named its recipient: r 0.4038, z 42.63, 99.9%. The other seal on the same image: 0.0%. What this proves, and where the trace stops." />
+  <meta property="og:url" content="https://raonandbamti.github.io/voltbench-hub/leakid-b2b-document-tracing-2026.html" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 56px; color: #111; line-height: 1.6; background: #fff; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 18px 0 12px; letter-spacing: -0.01em; }
+    h2 { font-size: 20px; margin: 36px 0 10px; }
+    h3 { font-size: 16px; margin: 22px 0 6px; }
+    p, li { font-size: 16px; }
+    nav { font-size: 14px; color: #666; border-bottom: 1px solid #e5e5e5; padding-bottom: 14px; }
+    nav a { color: #111; text-decoration: none; border-bottom: 1px solid #111; }
+    a { color: #111; }
+    .lede { font-size: 17px; color: #333; }
+    .rule { border-top: 1px solid #111; margin: 8px 0 0; }
+    .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e5e5; margin: 16px 0; }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ececec; padding: 9px 12px; text-align: left; font-size: 14.5px; vertical-align: top; }
+    th { background: #fafafa; font-weight: 600; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.fail td { background: #fbfbfb; color: #333; }
+    .ok { font-weight: 600; }
+    .no { font-weight: 600; }
+    .cta { display: inline-block; background: #111; color: #fff; padding: 13px 20px; border-radius: 2px; text-decoration: none; font-weight: 600; margin: 8px 10px 0 0; }
+    .cta.sec { background: #fff; color: #111; border: 1px solid #111; }
+    .box { border: 1px solid #111; padding: 18px 20px; margin: 22px 0; }
+    .fine { font-size: 13px; color: #555; line-height: 1.65; }
+    code { font-size: 13.5px; background: #f4f4f4; padding: 1px 5px; }
+    ul, ol { padding-left: 20px; }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 12px; }
+    dd { margin: 2px 0 0; color: #333; }
+    .big { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    @media (max-width: 560px) {
+      body { padding: 20px 14px 44px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      .cta { display: block; text-align: center; margin-right: 0; }
+      .tablewrap { border: 0; overflow: visible; }
+      table { min-width: 0; display: block; }
+      thead { display: none; }
+      tbody { display: block; }
+      tr { display: block; border: 1px solid #e5e5e5; margin: 10px 0; padding: 6px 0; }
+      td { display: block; border: 0; padding: 3px 12px; text-align: left; }
+      td:first-child { font-weight: 600; }
+      td.num { text-align: left; }
+      td[data-label]::before { content: attr(data-label) " · "; color: #777; }
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="./">VoltBench</a> · <a href="leakid-b2b-document-tracing-2026.html">LeakID for client files</a> · <a href="leakid-watermark-2026.html">The full measurement</a> · <a href="korea-customs-medication-guide-2026.html">Korea medicine rules</a></nav>
+
+  <h1>Zero-storage leak tracing for the files you send to clients</h1>
+  <p class="lede">You send the same quote to nine agencies, the same deck to six investors, the same contract page to three subcontractors. Weeks later one page is on a marketplace with the names stripped off. "Someone leaked it" is not an answer you can act on. This page is about the narrow, measurable version of the question: <em>which copy is this, and whose was it?</em></p>
+  <p class="fine">Measured on the live LeakID service on 10 December 2026, and in the bench run published alongside it. No account was used for either. The numbers, the failing cases and the transforms nobody should expect to survive are all below.</p>
+  <div class="rule"></div>
+
+  <h2>What "no account, no storage" actually means here</h2>
+  <ul>
+    <li><strong>No sign-up.</strong> Open the page, pick a file, type a recipient's name. Three seals are free per browser; there is no email, no password, no profile.</li>
+    <li><strong>No file kept.</strong> The upload is decoded in memory, sealed, and returned as a PNG. Nothing is written to disk or to a database — what the service stores is the free-quota counter, a Pro licence if you buy one, and an anonymous event count.</li>
+    <li><strong>The recipient list stays in your browser.</strong> Names are not uploaded with the seal. The server holds a key, not a client roster — so a breach of the service does not hand anyone your client list.</li>
+    <li><strong>The mark is per recipient, not per seller.</strong> Two copies of one photograph, sealed for two different recipients, differ by a pattern spread across 8×8-pixel cells at ±3.6/255 luminance. Side by side at full size the difference is invisible; the mean pixel difference between the two sealed copies measured 3.49/255, and no viewer will see it.</li>
+  </ul>
+
+  <h2>The case, measured end to end</h2>
+  <p>One photograph, 1,086×1,448 (211 KB), sealed twice on the live server: once for a recipient called <code>Partner_Seoul_01</code>, once for <code>Agency_Tokyo_02</code>. Then the copy sent to the Seoul partner was put through what a messenger does to it — scaled down, cropped, re-compressed — and uploaded to the tracer, which was given both seals as candidates and told nothing else.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Step</th><th>What happened</th><th class="num">Number</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Step">Seal A</td><td data-label="What">1086×1448 PNG, recipient <code>Partner_Seoul_01</code></td><td class="num" data-label="Number">PSNR 36.01 dB</td></tr>
+        <tr><td data-label="Step">Seal B</td><td data-label="What">same original, recipient <code>Agency_Tokyo_02</code></td><td class="num" data-label="Number">PSNR 36.03 dB</td></tr>
+        <tr><td data-label="Step">The leak</td><td data-label="What">A's copy, 0.75× downscale + 3% crop + JPEG q65 → 790×1054</td><td class="num" data-label="Number">74,159 B <span class="ok">(−93.6%)</span></td></tr>
+        <tr><td data-label="Step">Trace</td><td data-label="What">the leaked file uploaded, both seals as candidates</td><td class="num" data-label="Number">r 0.4038 · z 42.63</td></tr>
+        <tr><td data-label="Step">Answer</td><td data-label="What"><span class="ok">Partner_Seoul_01</span>, signed receipt valid</td><td class="num" data-label="Number">99.9% · 24.9 s</td></tr>
+        <tr class="fail"><td data-label="Step">Control</td><td data-label="What">the same image sealed for the other recipient, scored by the same search</td><td class="num" data-label="Number"><span class="no">0.0% — no match</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">The control row is the one that matters in a dispute. The Tokyo seal was present in the search as a candidate, was compared against the same leaked pixels, and scored <code>r 0.0729</code> — below the null mean of 0.0858 built from ten decoy keys on the same image. The service reported no match rather than the nearest name. A tracer that always names someone is worthless; this one has to clear two conditions: <code>r ≥ max(0.09, 1.45 × the best decoy on the same image)</code> and <code>z ≥ 6</code>.</p>
+  <p>Note what the leaked copy had been through: four bytes in five were gone. That is the ordinary fate of an image passed through KakaoTalk, WhatsApp or a mail client's "smaller attachment" setting — and the seal was still there, because it rides the low-frequency luminance of every 8-pixel cell, which survives JPEG's DC term and modest resampling.</p>
+
+  <h2>Where the trace stops</h2>
+  <p>The honest half of the page. These are measured or stated limits, not hypotheticals, and a page that omits them is selling rather than reporting.</p>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>What was done to the sealed copy</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr><td data-label="Transform">JPEG q85 → q20 (heavy re-compress)</td><td data-label="Result"><span class="ok">identified</span> (r 0.4385 → 0.4296)</td></tr>
+        <tr><td data-label="Transform">0.75×, 0.50× downscale</td><td data-label="Result"><span class="ok">identified</span></td></tr>
+        <tr><td data-label="Transform">3%, 5%, 10% crop</td><td data-label="Result"><span class="ok">identified</span></td></tr>
+        <tr><td data-label="Transform">1.5× upscale, 90° rotation</td><td data-label="Result"><span class="ok">identified</span> (rotation costs time, not accuracy)</td></tr>
+        <tr class="fail"><td data-label="Transform">0.60× downscale + JPEG q60 (a hard messenger strip)</td><td data-label="Result"><span class="no">not identified</span> (r 0.0869, z 1.61)</td></tr>
+        <tr class="fail"><td data-label="Transform">0.40× downscale (480×640)</td><td data-label="Result"><span class="no">not identified</span> — the mark is present, the evidence is not</td></tr>
+        <tr class="fail"><td data-label="Transform">A photograph of a screen, or of a printed page</td><td data-label="Result"><span class="no">out of scope</span> — a new optical capture is a different pixel grid</td></tr>
+        <tr class="fail"><td data-label="Transform">A screen recording, or a screenshot re-rendered at another size</td><td data-label="Result"><span class="no">not measured</span> — do not rely on it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Print it out and photograph the paper and the mark is gone as evidence</strong> — not because it was removed, but because a camera records a new grid of pixels at a new scale and angle. Screens are the same story: a phone held up to a monitor is a re-capture, not a copy. Anyone who tells you a per-recipient image mark survives that is describing a different technology, or guessing.</p>
+  <p>The full nineteen-copy table, including the row where a never-sealed photo scored a high z and was still correctly rejected, is on <a href="leakid-watermark-2026.html">the measurement page</a>.</p>
+
+  <h2>PDF, honestly</h2>
+  <p>The shipped build takes <strong>JPG and PNG</strong>. There is no PDF box on the page, and this page will not pretend otherwise. What works for a PDF is a rasterisation step: export the page you care about as an image, seal that image, send <em>that file</em>. The seal then lives in the pixel grid you sent.</p>
+  <p>What that does not give you: text inside a PDF — the selectable, copyable kind — is not watermarked by this build, and a recipient who re-exports your PDF page at a different resolution can push the copy outside the measured window above. For a contract or a quote where the layout is the deliverable, the workflow is: seal the page image, send it as the image, and keep the PDF for the signed version. For a 40-page pitch deck, seal the pages that would hurt you most, not all 40.</p>
+
+  <div class="box">
+    <h3 style="margin-top:0">What it can and cannot prove in a dispute</h3>
+    <ul style="margin-bottom:0">
+      <li><strong>Can:</strong> that this particular file was the copy sealed for that particular recipient, with a timestamped receipt and a server-side signature you can hand to a lawyer or a client's legal team.</li>
+      <li><strong>Can:</strong> that it was <em>not</em> the copy sealed for the other recipients — which is the part that protects an innocent client from being blamed.</li>
+      <li><strong>Cannot:</strong> who physically pressed send, or how the file left their hands. It is evidence about a file, not about a person.</li>
+      <li><strong>Cannot:</strong> survive a print-and-photograph, a screen recording, or a re-render you did not measure. Say so in the NDA clause rather than assuming a court will.</li>
+    </ul>
+  </div>
+
+  <h2>Fitting it into how an agency already sends files</h2>
+  <ol>
+    <li><strong>Seal per recipient, not per project.</strong> Nine agencies means nine seals of the same quote — that is what makes a leak name one of nine instead of all nine.</li>
+    <li><strong>Keep a ledger.</strong> The service keeps the seal tokens; you keep the mapping from token to client in the same place you keep the proposal. The names never leave your browser, so that ledger is the only copy.</li>
+    <li><strong>Send the sealed copy as the only copy.</strong> The unsealed original stays on your drive. A sealed and an unsealed file with the same name is an accident waiting to happen.</li>
+    <li><strong>Put a line in the NDA</strong>: "documents may be individually marked per recipient to identify the source of any disclosure." The mark does not need to be visible for the clause to be fair, and being explicit removes the objection later.</li>
+    <li><strong>Keep the receipt with the file.</strong> When a copy turns up, the answer is a JSON receipt with a timestamp, dimensions and signature — not a screenshot of a percentage.</li>
+  </ol>
+
+  <h2>Try it — and what the paid tier adds</h2>
+  <p>The browser app does three seals free, with no account and no stored file, and the tracer will search those seals. Pro removes the cap, keeps the server-side keyed watermark, and adds the downloadable audit proof — the signed receipt above, as a file you can attach to an email or a claim.</p>
+  <p><a class="cta" href="https://leakid-zero-knowledge-api.onrender.com/?src=vb_leakid" target="_blank" rel="noopener">Open LeakID — no account &rarr;</a><a class="cta sec" href="https://kscan-app-oy5q.onrender.com/go/leakid-pro?src=vb_leakid" target="_blank" rel="noopener">LeakID Pro — US$9.99/month &rarr;</a></p>
+  <p class="fine">Pro is US$9.99 a month: unlimited seals and traces, the HMAC-SHA256 server-side keyed watermark, a downloadable audit proof with timestamp and server signature, recipient names never leaving your browser, JPG and PNG, cancel anytime. Billed in US dollars through Gumroad; your bank may add a conversion fee. <strong>All sales final · verified technical-issue refunds only</strong> — if a seal or a trace fails on a file that meets the documented limits, that is what the refund covers.</p>
+
+  <h2>Questions people actually ask</h2>
+  <dl>
+    <dt>Does the server keep my documents?</dt>
+    <dd>No. The upload is decoded in memory, sealed and returned as a PNG; nothing is written to disk or the database. What is stored is the free-quota counter, a Pro licence and anonymous event counts — not the file, not the recipient name, not your client list.</dd>
+    <dt>Can someone strip the mark if they know how it works?</dt>
+    <dd>The chip is <code>HMAC-SHA256(master key, recipient token)</code>. The algorithm is public in the open backend; the master key is not, so you cannot compute which cells carry which sign, and you cannot forge a mark the service would accept. What they can do is resample the file hard enough that the evidence falls below the acceptance rule — which is the 0.6× row above, and which is also why the tracer answers "no match" instead of guessing.</dd>
+    <dt>Does a seal survive being posted to Instagram or a marketplace?</dt>
+    <dd>Often, if the platform keeps the resolution — measured: a 10% crop and a 1.5× upscale both identified. Not reliably if it re-encodes to a fraction of the size: 0.6× with JPEG q60 did not. A marketplace thumbnail is not evidence; the original upload usually is.</dd>
+    <dt>Is it an account?</dt>
+    <dd>No. Three seals are free per browser with no email, no password. Pro is a licence tied to a purchase, not a login, and it is what unlocks the cap and the audit file.</dd>
+    <dt>Does it work for video or screen recordings?</dt>
+    <dd>No. This build seals still images (JPG, PNG). Video frames and screen recordings were not measured and are outside what the acceptance rule covers.</dd>
+  </dl>
+
+  <p class="fine" style="margin-top:26px">LeakID is published by us (SeoulYou), so the links above are not affiliate links and earn no commission. The measurements, the failing rows and the acceptance rule are ours to state plainly; buy the tier if it is useful, not because this page says so.</p>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does LeakID store the documents it seals?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The upload is decoded in memory, sealed and returned as a PNG; nothing is written to disk or to a database. The service stores the free-quota counter, a Pro licence and anonymous event counts, not the file and not the recipient name. Recipient names stay in the browser, and no account is needed for the three free seals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens to a sealed image after a messenger re-compresses it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Measured on 10 December 2026 on the live service: a copy sealed for one recipient was scaled to 0.75x, cropped 3% and saved as JPEG q65, which reduced it from 1,160,050 bytes to 74,159 bytes (93.6% smaller). The trace still identified the recipient with r 0.4038, z 42.63 and 99.9% confidence, while the other seal on the same image scored 0.0% and was reported as no match. A harder 0.6x downscale with JPEG q60 was not identified."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can leak tracing survive a photo of a printed page or a screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The mark lives in the pixel grid of the file that was sealed. Photographing a printout or a screen produces a new capture at a new scale and angle, which is outside what was measured and outside what the tracer's acceptance rule covers. Screen recordings and re-rendered screenshots are not supported either."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work on PDFs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The shipped build accepts JPG and PNG. A PDF page has to be exported as an image, sealed, and sent as that image; text inside a native PDF is not watermarked by this build. Re-exporting a sealed PDF page at a different resolution can push it outside the measured range."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does LeakID cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Three seals are free in the browser with no account. LeakID Pro is US$9.99 a month for unlimited seals and traces, the server-side keyed watermark and a downloadable signed audit receipt, billed through Gumroad, cancel anytime. All sales final; verified technical-issue refunds only."
+        }
+      }
+    ]
+  }
+  </script>
+<!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
+     The channel is read from utm_source (or ref), so a tagged visit is
+     attributed; an untagged visit keeps this page's own tag, vb_leakid. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("utm_source") || q.get("ref") || "vb_leakid").toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "").slice(0, 24) || "vb_leakid";
+  new Image().src = "https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-lt-leakid-b2b&ref=" + encodeURIComponent(src);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="/go/"]'), function (a) {
+    try {
+      var u = new URL(a.href, location.href);
+      u.searchParams.set("src", src);
+      u.searchParams.set("page", "vb-lt-leakid-b2b");
+      a.href = u.href;
+    } catch (e) { /* a link that cannot be rewritten still works */ }
+  });
+})();
+</script>
+<noscript><img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-lt-leakid-b2b&amp;ref=vb_leakid" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px"></noscript>
+</body>
+</html>
