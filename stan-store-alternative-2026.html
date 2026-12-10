@@ -120,7 +120,27 @@
   }
   </script>
 <!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
-     No script, no cookie, no identifier — the count is a date, a page name and a number. -->
-<img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-stan-store-alternative-2026&amp;ref=voltbench" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px">
+     The channel is read from utm_source (or ref), so a visit that came from a
+     tagged link is attributed instead of landing in one undivided total. The
+     same channel is written into every /go/ link on the page, which is what
+     makes "this channel sent a reader who clicked" a number we can read.
+     A reader without JavaScript still counts through the image below; the
+     script only decides the channel, never whether an open is counted. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("utm_source") || q.get("ref") || "voltbench").toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "").slice(0, 24) || "voltbench";
+  new Image().src = "https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-stan-store-alternative-2026&ref=" + encodeURIComponent(src);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href*="/go/"]'), function (a) {
+    try {
+      var u = new URL(a.href, location.href);
+      u.searchParams.set("src", src);
+      a.href = u.href;
+    } catch (e) { /* a link that cannot be rewritten still works */ }
+  });
+})();
+</script>
+<noscript><img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-stan-store-alternative-2026&amp;ref=voltbench" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px"></noscript>
 </body>
 </html>
