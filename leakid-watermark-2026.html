@@ -158,6 +158,38 @@
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can a per-recipient watermark be removed if the algorithm is public?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The chip is HMAC-SHA256(master key, buyer token). The algorithm is public, the master key is not, so you cannot compute which cells carry which sign and cannot forge a mark the server accepts. Measured on 10 December 2026, the mark survived JPEG q20, a 0.5x downscale, a 10% crop and a 90 degree rotation, and was not identified after a 0.6x downscale with JPEG q60."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does LeakID store the images it seals?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The upload is decoded in memory, sealed and returned as a PNG; the service stores quota, the Pro licence and anonymous event counts, not the file and not the recipient name. Recipient names stay in the browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does LeakID Pro cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "US$9.99 a month for unlimited seals and traces and a signed audit receipt, cancel anytime, billed through Gumroad. The browser app does three seals free without an account. All sales final; verified technical-issue refunds only."
+        }
+      }
+    ]
+  }
+  </script>
 <!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
      No script, no cookie, no identifier — the count is a date, a page name and a number. -->
 <img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb-lt-leakid&amp;ref=seo" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px">
