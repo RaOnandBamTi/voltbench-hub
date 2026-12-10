@@ -1,0 +1,84 @@
+name: seo indexnow
+
+# Every day: confirm the seven pages in sitemap.xml still answer, then ask Bing,
+# Yandex and the shared IndexNow endpoint to recrawl them. IndexNow needs no
+# account — ownership is proved by the key file already in this repository,
+# served at /9f2c4a7d6b1e8f3a5c0d2e4b6a8c1f3d.txt on the Pages site.
+#
+# Verified by hand on 2026-12-10: api.indexnow.org 200, bing.com 200,
+# yandex.com 202 {"success":true} for the same seven URLs.
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the pages and ping IndexNow
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+
+          BASE = "https://raonandbamti.github.io/voltbench-hub/"
+          KEY = "9f2c4a7d6b1e8f3a5c0d2e4b6a8c1f3d"
+          MIN_PAGES = 7
+
+          sitemap = urllib.request.urlopen(BASE + "sitemap.xml", timeout=45).read().decode()
+          urls = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+          if len(urls) < MIN_PAGES:
+              sys.exit("sitemap lists %d urls, expected at least %d" % (len(urls), MIN_PAGES))
+
+          keyfile = urllib.request.urlopen(BASE + KEY + ".txt", timeout=45).read().decode().strip()
+          if keyfile != KEY:
+              sys.exit("the IndexNow key file does not return the key")
+
+          dead = []
+          for url in urls:
+              try:
+                  code = urllib.request.urlopen(urllib.request.Request(url, method="GET"),
+                                                timeout=45).status
+              except urllib.error.HTTPError as exc:
+                  code = exc.code
+              except Exception as exc:  # noqa: BLE001 — the point is to notice it
+                  code = repr(exc)[:60]
+              if code != 200:
+                  dead.append((url, code))
+          if dead:
+              sys.exit("refusing to ping pages that do not answer: %r" % (dead,))
+
+          payload = {
+              "host": "raonandbamti.github.io",
+              "key": KEY,
+              "keyLocation": BASE + KEY + ".txt",
+              "urlList": urls,
+          }
+          body = json.dumps(payload).encode("utf-8")
+          headers = {"Content-Type": "application/json; charset=utf-8"}
+          codes = {}
+          for endpoint in ("https://api.indexnow.org/indexnow",
+                           "https://www.bing.com/indexnow",
+                           "https://yandex.com/indexnow"):
+              request = urllib.request.Request(endpoint, data=body, method="POST", headers=headers)
+              try:
+                  with urllib.request.urlopen(request, timeout=60) as response:
+                      codes[endpoint] = response.status
+              except urllib.error.HTTPError as exc:
+                  codes[endpoint] = exc.code
+          print("pages %d, indexnow %r" % (len(urls), codes))
+          # The shared endpoint speaks for the network; one engine refusing is
+          # logged but does not fail the run.
+          if codes.get("https://api.indexnow.org/indexnow") not in (200, 202):
+              sys.exit("the shared IndexNow endpoint refused: %r" % (codes,))
+          PY
