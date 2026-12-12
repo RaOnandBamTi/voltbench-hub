@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracing a leaked floor plan after WhatsApp and KakaoTalk compression: what survives, what does not</title>
+<meta name="description" content="A forwarded floor plan or PDF is re-compressed and stripped of EXIF by every chat app. What an invisible per-recipient watermark survives (JPEG re-encoding, downscaling, cropping, rotation), what breaks it (a photo of a screen, a print-out), and why the report is reference material.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://raonandbamti.github.io/voltbench-hub/trace-leaked-floor-plan-whatsapp.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tracing a leaked floor plan after WhatsApp and KakaoTalk compression: what survives, what does not">
+<meta property="og:description" content="A forwarded floor plan or PDF is re-compressed and stripped of EXIF by every chat app. What an invisible per-recipient watermark survives (JPEG re-encoding, downscaling, cropping, rotation), what breaks it (a photo of a screen, a print-out), and why the report is reference material.">
+<meta property="og:url" content="https://raonandbamti.github.io/voltbench-hub/trace-leaked-floor-plan-whatsapp.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does WhatsApp or KakaoTalk compression remove a watermark?","acceptedAnswer":{"@type":"Answer","text":"It removes the protections that live in the file structure: chat apps re-encode images and commonly strip metadata, so EXIF and file identifiers are gone, and a visible watermark falls to a single crop. An invisible mark in the pixels is the one that can survive — but the setting decides. KakaoTalk's normal-quality send (0.60× downscale, quality-60 re-encode) was measured and the seal was not detected, with correlation 0.0869 (z = 1.61). Send as 원본 화질 or as a file, and test your own channel with a free check before relying on it."}},{"@type":"Question","name":"Can I trace a file someone photographed off a screen?","acceptedAnswer":{"@type":"Answer","text":"No. A photo of a screen is a new capture with its own angle, glare and distortion, not a transformation of your file, and the mark does not come through. Print-then-scan and re-drawing from the file are the same category. Plan for a trace on forwarded files, not on screen captures."}},{"@type":"Question","name":"What does a trace report actually prove?","acceptedAnswer":{"@type":"Answer","text":"That a recovered file matches the copy distributed to a particular recipient, with a confidence score. It is reference material for an internal decision and for a lawyer, not a court certification, and it does not establish who forwarded it or why. The report states its own limits."}},{"@type":"Question","name":"Is my document uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The original returns zero bytes to the server: the seal record and the match result are kept, the document is not. Recipient names are not stored with the file, and the audit record can be exported as JSON for your own files."}},{"@type":"Question","name":"What happens to a file with no mark?","acceptedAnswer":{"@type":"Answer","text":"It should not be matched to anyone. In the 10 December 2026 run, ten unsealed decoy files went through the same matcher with no false match, which is the control that makes a positive result worth something."}},{"@type":"Question","name":"Is a visible watermark useless then?","acceptedAnswer":{"@type":"Answer","text":"Not useless — it stops the careless forward and it makes the document's status obvious in a meeting. It is just not evidence: one crop removes it, and the person leaking a drawing is not the careless one."}}]}
+</script>
+<style>
+  :root{
+    --ink:#15181d;
+    --ink-2:#3d4450;
+    --ink-3:#6b7280;
+    --line:#e3e6ea;
+    --line-2:#cdd2d9;
+    --bg:#ffffff;
+    --bg-2:#f7f8fa;
+    --accent:#0f6b4f;
+    --accent-2:#0b543e;
+    --warn:#8a4b00;
+    --warn-bg:#fff7e6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.6;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.top{border-bottom:1px solid var(--line);padding:14px 0;font-size:13px;color:var(--ink-3);letter-spacing:.02em}
+  header.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  header.top a{color:var(--ink-3);text-decoration:none}
+  h1{font-size:34px;line-height:1.2;letter-spacing:-0.02em;margin:34px 0 14px;font-weight:800}
+  h2{font-size:24px;line-height:1.3;letter-spacing:-0.01em;margin:44px 0 10px;font-weight:750}
+  h3{font-size:18px;margin:26px 0 6px;font-weight:700}
+  p{margin:0 0 14px}
+  .lede{font-size:19px;color:var(--ink-2)}
+  .small{font-size:14px;color:var(--ink-3);line-height:1.5}
+  .tiny{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+  a{color:var(--accent);text-underline-offset:2px}
+  .disclosure{
+    border:1px solid var(--line-2);background:var(--bg-2);
+    border-radius:10px;padding:14px 16px;margin:20px 0 0;font-size:14px;color:var(--ink-2)
+  }
+  .disclosure strong{color:var(--ink)}
+  .cta{
+    display:block;text-decoration:none;text-align:center;
+    background:var(--accent);color:#fff;border-radius:12px;
+    padding:16px 20px;margin:26px 0 8px;font-weight:700;font-size:17px;
+  }
+  .cta:hover{background:var(--accent-2)}
+  .cta span{display:block;font-weight:500;font-size:13.5px;opacity:.9;margin-top:3px}
+  .cta-note{text-align:center;font-size:13px;color:var(--ink-3);margin:0 0 8px}
+  .box{border:1px solid var(--line);border-radius:12px;padding:18px 18px 6px;margin:20px 0}
+  .box.caution{border-color:#f0d9a8;background:var(--warn-bg)}
+  .box.stop{border-color:#f0c2bd;background:#fff5f4}
+  .box .tiny{margin-bottom:12px}
+  .tablewrap{overflow-x:auto;margin:16px 0 10px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:600px}
+  caption{caption-side:top;text-align:left;font-size:13px;color:var(--ink-3);padding:0 0 8px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:top}
+  thead th{border-bottom:1px solid var(--line-2);font-size:13px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+  td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:1px solid var(--line-2)}
+  .pick{background:#f3faf7}
+  .tag{display:inline-block;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;
+       border:1px solid var(--line-2);border-radius:999px;padding:1px 8px;color:var(--ink-3);margin-left:6px;vertical-align:middle}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{margin:6px 0}
+  .kv{border-top:1px solid var(--line);margin:18px 0 0}
+  .kv div{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .kv dt{color:var(--ink-3);min-width:190px;margin:0}
+  .kv dd{margin:0;color:var(--ink)}
+  .faq h3{margin-top:22px}
+  .related{border-top:1px solid var(--line-2);margin-top:34px;padding-top:18px}
+  .related h3{margin-top:0}
+  .related ul{list-style:none;padding:0;margin:0}
+  .related li{margin:8px 0;font-size:15px}
+  footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 60px;font-size:13px;color:var(--ink-3)}
+  @media (max-width:640px){
+    body{font-size:16px}
+    h1{font-size:28px;margin-top:26px}
+    h2{font-size:21px;margin-top:36px}
+    .lede{font-size:17.5px}
+    .kv div{flex-direction:column;gap:2px}
+    .kv dt{min-width:0;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span><a href="./">VoltBench</a> &middot; LeakID &middot; document tracing</span>
+    <span>Checked 12 December 2026 &middot; no sign-up, no cookies</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>The floor plan left the building on WhatsApp. What can still be traced?</h1>
+
+  <p class="lede">By the time a leaked drawing reaches you it has usually been through a chat app: re-encoded, resized, and stripped of the metadata that would have named the sender. A visible watermark is gone with one crop. That leaves one thing that can still answer the question — a per-recipient mark embedded in the pixels. Whether it survives depends less on which app was used than on the quality setting the sender chose, and we measured the case where it does not survive at all.</p>
+
+  <div class="disclosure">
+    <strong>What this page is.</strong> The survival figures below are from measurements on the live LeakID service, run on 10 December 2026, and are reported here as measurements rather than promises. LeakID is a product we build; the button below goes to it. This page is not legal advice, and a trace report is reference material, not a court certification.
+  </div>
+
+  <a class="cta" href="https://leakid-zero-knowledge-api.onrender.com/?src=vb_lt_floorplan" target="_blank" rel="noopener">
+    Trace one file with LeakID
+    <span>Seal a document per recipient, then match a recovered copy · free checks on a new account</span>
+  </a>
+  <p class="cta-note">Send the sealed copy as a file or at original quality — normal-quality photo sends were measured and the mark was lost. Test your own channel with a free check before you rely on it.</p>
+
+
+  <h2>Three things people expect to work, and do not</h2>
+
+  <div class="tablewrap">
+    <table>
+      <caption>What a chat-app forward does to a document, and what is left of each protection afterwards.</caption>
+      <thead>
+        <tr><th>Protection</th><th>What survives a forward</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr class="pick">
+          <td><strong>Visible watermark</strong> — &ldquo;CONFIDENTIAL — Kim &amp; Co&rdquo; across the page</td>
+          <td>Almost nothing</td>
+          <td>One crop removes it, and a phone screenshot plus a crop takes ten seconds. It deters the casual forward and does nothing against the one that matters.</td>
+        </tr>
+        <tr class="pick">
+          <td><strong>EXIF / document metadata</strong> — author, device, sometimes the sender</td>
+          <td>Usually stripped</td>
+          <td>Chat apps re-encode images and commonly drop metadata as part of it — which is also why the location data in a holiday photo disappears. Do not build a case on metadata alone.</td>
+        </tr>
+        <tr class="pick">
+          <td><strong>File hash</strong> — &ldquo;the file is byte-identical&rdquo;</td>
+          <td>Nothing</td>
+          <td>Any re-encode changes every byte. A hash answers &ldquo;is this the same file&rdquo;, and the leaked file is never the same file.</td>
+        </tr>
+        <tr>
+          <td><strong>Per-recipient invisible mark</strong> embedded in the pixels</td>
+          <td>Depends on the pipeline — this is the one worth measuring</td>
+          <td>A block-based mark spread across the whole page has no single place to crop. What it costs is robustness, and robustness has limits.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the mark survived, and the one case where it did not</h2>
+
+  <p>LeakID embeds a per-recipient mark in the document's image blocks before the file goes out. The version that matters is the one after the chat app has done its work, so the tests were run on transformed copies, on the live service:</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Each row is a separate transformation of a sealed file, then a match attempt against the recipient registry. The KakaoTalk row is the most recent measurement and the most important one.</caption>
+      <thead>
+        <tr><th>Transformation</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr class="pick"><td><strong>KakaoTalk normal quality — 0.60× downscale re-encoded at quality 60</strong></td><td><strong>Not detected</strong> &mdash; correlation r = 0.0869, z = 1.61</td></tr>
+        <tr><td>JPEG re-compression at quality 65, pixel grid unchanged</td><td>Identified</td></tr>
+        <tr><td>Downscale to 0.75×</td><td>Identified</td></tr>
+        <tr><td>Downscale to 50%</td><td>Identified</td></tr>
+        <tr><td>3% crop</td><td>Identified</td></tr>
+        <tr><td>5% crop</td><td>Identified</td></tr>
+        <tr><td>90° rotation</td><td>Identified</td></tr>
+        <tr><td>Crop plus re-compression combined</td><td>Identified</td></tr>
+        <tr><td>PDF seal, unmodified</td><td>Identified, exact match</td></tr>
+        <tr><td>Ten unsealed decoy files through the same matcher</td><td>No false match</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Read the first row before you read the rest.</strong> Every individual step in that list was survived when it was applied on its own — a resize, a re-encode, a crop, a rotation. What KakaoTalk's normal-quality send does is not one of those steps: it resizes to 0.60× <em>and</em> re-encodes at quality 60 in the same pass, and on that pipeline the seal was not detected. Correlation 0.0869 against a threshold that assumes a real match is not a marginal miss; it is a lost mark.</p>
+
+  <p>That is the honest version of the lesson, and it is more useful than a survival percentage: <strong>the pipeline decides, not the individual settings</strong>. A test that applies compression to the original pixel grid tells you less than you think about what a chat app will do to a photo.</p>
+
+  <div class="box stop">
+    <p><strong>So send it as original quality, or as a file.</strong> On KakaoTalk that means 원본 화질 rather than 일반 화질; on WhatsApp it means sending as a document rather than as a photo. The 1440px standard-quality option and WhatsApp's normal photo send were not measured in this run — treat them as untested rather than as safe, and assume they behave closer to the normal-quality case than to the file case, because they also resize and re-encode.</p>
+    <p><strong>Then test your own channel.</strong> A new account gets a few free checks. Seal one document, send it to yourself through the messenger you actually use, in the setting you actually use, and look at the score. That takes five minutes and it is the only evidence that applies to your case.</p>
+  </div>
+
+  <h2>What breaks it — the honest list</h2>
+
+  <div class="kv">
+    <div>
+      <dt>KakaoTalk normal quality</dt>
+      <dd>Measured, and it did not survive: 0.60× downscale with a quality-60 re-encode leaves correlation at 0.0869 (z = 1.61), below the match threshold. This is the case that should shape how you send files, and it is why the advice is 원본 화질 or a file.</dd>
+    </div>
+    <div>
+      <dt>A photo of the screen</dt>
+      <dd>Someone photographs the drawing with a phone camera, held at an angle, with moiré, glare and keystone distortion. That is a new image of a screen, not a transformation of your file, and the mark does not come through. <strong>This is the second case to plan for</strong>, because it is easy for a leaker and common in practice.</dd>
+    </div>
+    <div>
+      <dt>A print-out, then a scan</dt>
+      <dd>Printing and re-scanning throws away more than compression does, and the mark is usually gone. If your drawings leave your office on paper, the trace stops at the printer.</dd>
+    </div>
+    <div>
+      <dt>Retyping or re-drawing from the file</dt>
+      <dd>If someone rebuilds the plan in CAD from what they saw, there is nothing left to match. No watermarking scheme solves this.</dd>
+    </div>
+    <div>
+      <dt>Heavy cropping, beyond the measured range</dt>
+      <dd>3% and 5% were recovered. A screenshot of one corner of a drawing, blown up to fill a page, is a different proposition from a 5% crop and should be assumed lost.</dd>
+    </div>
+    <div>
+      <dt>Black-and-white thresholding, or a heavy filter</dt>
+      <dd>Converting to pure black and white, or applying a strong artistic filter, can flatten the block structure the mark lives in.</dd>
+    </div>
+  </div>
+
+  <div class="box caution">
+    <p><strong>So what is the trace actually for?</strong> It is for the leak that was sent properly: the file forwarded as a file, or at original quality, from one phone to another, and then found somewhere it should not be. That is a large share of real leaks, because the person sending a drawing to a contractor usually sends it in a usable form. The cases it does not cover are now three: a normal-quality photo send, a screen photograph, and a print-out or redraw — none of which any watermarking scheme on the market recovers, and all of which are worth knowing before you promise anyone a trace.</p>
+  </div>
+
+  <h2>What is stored, and what is deliberately not</h2>
+
+  <p>The service keeps the seal record — which recipient received which mark — and the result of a match. It does not keep your document: the original returns zero bytes to the server, which is the point of the design, since the thing most likely to leak is the drawing itself.</p>
+
+  <p>Recipient names are not stored with the file either; the registry holds what you need to identify a copy, and the audit record is exportable as JSON so you can keep it in your own matter file. If your organisation requires that the raw document never leaves your network, that design is the answer to that requirement — and it also means the service cannot re-examine your original for you later.</p>
+
+  <h2>The report, and what it is worth in a dispute</h2>
+
+  <div class="box">
+    <p><strong>It is reference material, and the report says so.</strong> A trace identifies which distributed copy a recovered file matches, with a confidence score. That is a strong internal fact: it tells you which client's copy went out, which is usually the question that matters commercially. It is not a court certification, and it is not a finding that a named person leaked anything — a copy can be forwarded by someone else, a device can be shared, an inbox can be compromised.</p>
+    <p class="tiny">Before you accuse anyone in writing: keep the report, keep the recovered file, and take advice. Publishing an accusation you cannot support is its own legal problem, and the trace is evidence about a copy, not about a person's intent.</p>
+  </div>
+
+
+  <h2>Questions this page answers</h2>
+  <div class="faq">
+    <h3>Does WhatsApp or KakaoTalk compression remove a watermark?</h3>
+    <p>It removes the protections that live in the file structure: chat apps re-encode images and commonly strip metadata, so EXIF and file identifiers are gone, and a visible watermark falls to a single crop. An invisible mark in the pixels is the one that can survive — but the setting decides. KakaoTalk's normal-quality send (0.60× downscale, quality-60 re-encode) was measured and the seal was not detected, with correlation 0.0869 (z = 1.61). Send as 원본 화질 or as a file, and test your own channel with a free check before relying on it.</p>
+    <h3>Can I trace a file someone photographed off a screen?</h3>
+    <p>No. A photo of a screen is a new capture with its own angle, glare and distortion, not a transformation of your file, and the mark does not come through. Print-then-scan and re-drawing from the file are the same category. Plan for a trace on forwarded files, not on screen captures.</p>
+    <h3>What does a trace report actually prove?</h3>
+    <p>That a recovered file matches the copy distributed to a particular recipient, with a confidence score. It is reference material for an internal decision and for a lawyer, not a court certification, and it does not establish who forwarded it or why. The report states its own limits.</p>
+    <h3>Is my document uploaded to a server?</h3>
+    <p>No. The original returns zero bytes to the server: the seal record and the match result are kept, the document is not. Recipient names are not stored with the file, and the audit record can be exported as JSON for your own files.</p>
+    <h3>What happens to a file with no mark?</h3>
+    <p>It should not be matched to anyone. In the 10 December 2026 run, ten unsealed decoy files went through the same matcher with no false match, which is the control that makes a positive result worth something.</p>
+    <h3>Is a visible watermark useless then?</h3>
+    <p>Not useless — it stops the careless forward and it makes the document's status obvious in a meeting. It is just not evidence: one crop removes it, and the person leaking a drawing is not the careless one.</p>
+  </div>
+
+  <div class="related">
+    <h3>Next to this</h3>
+    <ul>
+    <li><a href="leakid-watermark-2026.html">LeakID: what an invisible watermark survives, measured</a></li>
+    <li><a href="leakid-b2b-document-tracing-2026.html">The B2B case for tracing client files</a></li>
+    <li><a href="gumroad-paddle-stripe-1429-math.html">If you sell the drawing instead of tracing it: the $14.29 fee line</a></li>
+    <li><a href="kakaotalk-image-compression-watermark-2026.html">KakaoTalk normal quality against an invisible watermark, measured</a></li>
+    </ul>
+  </div>
+
+  <a class="cta" href="https://leakid-zero-knowledge-api.onrender.com/?src=vb_lt_floorplan" target="_blank" rel="noopener">
+    Trace one file with LeakID
+    <span>Seal a document per recipient, then match a recovered copy · free checks on a new account</span>
+  </a>
+  <p class="cta-note">Keep the original. The registry identifies the copy; the original is what you compare against when the details matter.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>How this page was written.</strong> The measurements come from tests against the live LeakID service. The KakaoTalk normal-quality result is the most recent: a 0.60× downscale with a quality-60 re-encode left correlation at 0.0869 (z = 1.61), below the match threshold, so the recipient was not identified. The other rows are single-transformation tests — JPEG re-encode at quality 65 on the original pixel grid, 0.75× and 50% downscales, 3% and 5% crops, 90° rotation, a combined crop-plus-compression case, an unmodified PDF seal, and a ten-file decoy control — and each of those was identified. The storage description (document returns zero bytes, recipient names not stored with the file, exportable audit JSON) describes the deployed service on the same date.</p>
+    <p><strong>Sources read for this page.</strong></p>
+    <ul class="tiny">
+    <li>VoltBench — LeakID: what an invisible watermark survives, measured &mdash; <a href="https://raonandbamti.github.io/voltbench-hub/leakid-watermark-2026.html" rel="noopener">https://raonandbamti.github.io/voltbench-hub/leakid-watermark-2026.html</a></li>
+    <li>VoltBench — LeakID for client files: the B2B case, and where the trace stops &mdash; <a href="https://raonandbamti.github.io/voltbench-hub/leakid-b2b-document-tracing-2026.html" rel="noopener">https://raonandbamti.github.io/voltbench-hub/leakid-b2b-document-tracing-2026.html</a></li>
+    <li>LeakID service &mdash; <a href="https://leakid-zero-knowledge-api.onrender.com/" rel="noopener">https://leakid-zero-knowledge-api.onrender.com/</a></li>
+    </ul>
+    <p><strong>Limits.</strong> These are measurements from specific runs, not a promise about every transformation, and the differences between rows are why the advice is to send original quality or a file and to test your own channel. KakaoTalk's 1440px standard-quality setting and WhatsApp's normal photo send were not measured here — treat them as untested, not as safe. Chat-app behaviour differs by app, version, platform and setting. A trace report is reference material for an internal decision and for legal advice; it is not a court certification and does not establish that a named person leaked anything. Nothing here is legal advice.</p>
+    <p>No third-party scripts, no external fonts, no advertising tag, no sign-up on this page.</p>
+    <p style="margin:22px 0 0;font-size:12px;line-height:1.7;color:#6B7280"><strong style="color:#111">Contact &amp; privacy.</strong> One 1&times;1 pixel from our own K-Shelf counter (kscan-app-oy5q.onrender.com) records that this page was opened &mdash; this page's name, the channel that sent you and a date, with no cookie, no identifier, no address stored and no profile built. There is no account, form or newsletter here, we hold no visitor email address, and no visitor data is sold or shared without a lawful request. Questions, a correction or a data request: <a href="mailto:kshelf.official@proton.me" style="color:#111">kshelf.official@proton.me</a>.</p>
+  </div>
+</footer>
+
+<!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
+     The channel is read from utm_source (or ref), so a visit that came from a
+     tagged link is attributed instead of landing in one undivided total. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("utm_source") || q.get("ref") || "vb_lt_floorplan").toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "").slice(0, 24) || "vb_lt_floorplan";
+  new Image().src = "https://kscan-app-oy5q.onrender.com/api/beacon?page=vb_lt_floorplan&ref=" + encodeURIComponent(src);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://kscan-app-oy5q.onrender.com/"], a[href^="https://leakid-zero-knowledge-api.onrender.com/"]'), function (a) {
+    try {
+      var u = new URL(a.href, location.href);
+      u.searchParams.set("src", src);
+      a.href = u.href;
+    } catch (e) { /* a link that cannot be rewritten still works */ }
+  });
+})();
+</script>
+<noscript><img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb_lt_floorplan&amp;ref=vb_lt_floorplan" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px"></noscript>
+
+</body>
+</html>
