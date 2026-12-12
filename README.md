@@ -1,6 +1,6 @@
 # VoltBench — platform costs, with the source and the date
 
-15 pages for 2026. Every price was read from the vendor's own page on the date shown, so you can
+27 pages for 2026, in one index. Every price was read from the vendor's own page on the date shown, so you can
 re-check it instead of trusting a blog post.
 
 - **The hub** — every comparison in one index
@@ -30,10 +30,13 @@ Korea does not decide medicine by brand, it decides by ingredient — and the ph
 - **[Korea pharmacy vs Olive Young: which is cheaper?](docs/korea-pharmacy-vs-olive-young-price.md)** — Olive Young moves the list price with 1+1 and coupons; the pharmacy sells one bottle and can name a cheaper identical-ingredient product; pharmacy-only PDRN creams have no second price at all.
 - **[Korea tax refund 2026: the ₩15,000 rule](docs/korea-tax-refund-15000-won.md)** — instant at the till, passport in hand, and the ceilings that catch people.
 
+One ingredient per page, published 12 December 2026: **[NyQuil and DayQuil](https://raonandbamti.github.io/voltbench-hub/nyquil-korea-customs.html)** · **[EVE](https://raonandbamti.github.io/voltbench-hub/eve-painkiller-korea-customs.html)** · **[Pabron Gold A](https://raonandbamti.github.io/voltbench-hub/pabron-gold-korea-customs.html)** · **[Sudafed](https://raonandbamti.github.io/voltbench-hub/sudafed-korea-customs.html)** · **[melatonin](https://raonandbamti.github.io/voltbench-hub/melatonin-korea-customs.html)** — and at the counter, **[the Korean shelf names for Tylenol, Advil and Zyrtec](https://raonandbamti.github.io/voltbench-hub/tylenol-advil-korean-pharmacy.html)**, **[the 39 night pharmacies and the 13 convenience-store medicines](https://raonandbamti.github.io/voltbench-hub/seoul-late-night-pharmacy-guide.html)** and the **[₩15,000 refund line](https://raonandbamti.github.io/voltbench-hub/korea-pharmacy-tax-refund-15000.html)**.
+
 ## Tracing a leak
 
 - **[Does KakaoTalk "normal quality" remove an invisible watermark?](docs/kakaotalk-watermark-test.md)** — measured, including the messenger-sized 0.60× / q60 row that failed while 0.75× and 0.50× survived.
 - **[How to trace a leaked floor plan or contract PDF to the broker who leaked it](docs/trace-a-leaked-floor-plan-pdf.md)** — one sealed copy per recipient, what survives re-compression and cropping, and where the trace stops (a camera re-shot cannot be traced).
+- **[The floor plan that left on WhatsApp](https://raonandbamti.github.io/voltbench-hub/trace-leaked-floor-plan-whatsapp.html)** — the document case after a forward, and **[what Gumroad's 12.9% + 80¢ costs against Paddle and Stripe Managed](https://raonandbamti.github.io/voltbench-hub/gumroad-paddle-stripe-1429-math.html)** at the same $14.29 break-even.
 
 The live versions, with every table and the date each number was read: **[the hub](https://raonandbamti.github.io/voltbench-hub/)** · **[Seoul at 11pm](https://raonandbamti.github.io/voltbench-hub/korea-24-hour-pharmacy-2026.html)** · **[two price lanes](https://raonandbamti.github.io/voltbench-hub/korea-pharmacy-vs-olive-young-price-2026.html)** · **[the KakaoTalk test](https://raonandbamti.github.io/voltbench-hub/kakaotalk-image-compression-watermark-2026.html)**
 
