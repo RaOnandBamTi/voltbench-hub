@@ -82,13 +82,19 @@ NAV = ('<nav><a href="./">VoltBench</a> · '
        '<a href="leakid-watermark-2026.html">LeakID measured</a></nav>')
 
 
-def doors(tag: str, ks_label: str, lk_label: str) -> str:
-    """The two app doors, top and bottom of every answer page."""
+def doors(tag: str, ks_label: str, lk_label: str, anchor: str = "") -> str:
+    """The two app doors, top and bottom of every answer page.
+
+    `anchor` sends the reader to the K-Shelf Pro section that answers this page
+    (multi-check, pdf-summary, taxi-card); with no anchor the door keeps the
+    home landing. `tag` is the whole channel name (`vb_lt_*`), used as given.
+    """
+    ks_href = (KS + "/pro?src=" + tag + "#" + anchor) if anchor else (KS + "/?src=" + tag)
     return (
         '<div class="doors">'
-        '<a class="cta" href="' + KS + '/?src=vb_' + tag + '" target="_blank" rel="noopener">'
+        '<a class="cta" href="' + ks_href + '" target="_blank" rel="noopener">'
         + ks_label + ' &rarr;</a>'
-        '<a class="cta sec" href="' + LK + '/?src=vb_' + tag + '" target="_blank" rel="noopener">'
+        '<a class="cta sec" href="' + LK + '/?src=' + tag + '" target="_blank" rel="noopener">'
         + lk_label + ' &rarr;</a>'
         '</div>'
     )
@@ -170,10 +176,10 @@ def build(slug, tag, title, desc, keywords, h1, lede, note, body, faq, ks_label,
         "  <p class=\"lede\">" + lede + "</p>\n"
         "  <p class=\"fine\">" + note + "</p>\n"
         "  <div class=\"rule\"></div>\n"
-        + doors(tag, ks_label, lk_label) + "\n"
+        + doors(tag, ks_label, lk_label, KS_ANCHOR.get(slug, "")) + "\n"
         + body + "\n"
         + "\n".join(faq_html) + "\n"
-        + "\n" + doors(tag, ks_label, lk_label) + "\n"
+        + "\n" + doors(tag, ks_label, lk_label, KS_ANCHOR.get(slug, "")) + "\n"
         "  <p class=\"fine\" style=\"margin-top:26px\">More on this hub: "
         '<a href="korea-customs-medication-guide-2026.html">medicine at Korean customs</a> · '
         '<a href="korea-24-hour-pharmacy-2026.html">what is open at 11pm</a> · '
@@ -379,6 +385,12 @@ PRICE_FAQ = [
      "Yes, and it is free. Korean pharmacists routinely name the same active ingredient in a cheaper product behind the counter. They cannot substitute a prescription medicine without the prescriber, but for over-the-counter products the swap is theirs to offer."),
 ]
 
+
+# Where the K-Shelf door lands: the Pro section that answers the page's own
+# question. An empty dict value keeps the home landing (the price page).
+KS_ANCHOR = {
+    "korea-24-hour-pharmacy-2026.html": "taxi-card",
+}
 
 PAGES = [
     ("korea-24-hour-pharmacy-2026.html", "vb_lt_pharmacy",
