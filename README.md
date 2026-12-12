@@ -21,6 +21,22 @@ re-check it instead of trusting a blog post.
 
 Live: https://raonandbamti.github.io/voltbench-hub/?utm_source=github&utm_medium=repo_readme&utm_campaign=dec10_recovery&ref=github
 
+## Korea travel answers (one question per page)
+
+Korea does not decide medicine by brand, it decides by ingredient — and the pharmacy and the beauty floor are two different price lanes. These pages answer the questions travellers type most, with the rule and its limit:
+
+- **[Can I bring NyQuil, Tylenol Cold, Ibuprofen or melatonin into Korea in 2026?](docs/nyquil-tylenol-ibuprofen-melatonin-korea-2026.md)** — nine brands, the ingredient that decides each, and the 6-pack self-use rule in force since 12 November 2026.
+- **[Seoul 24-hour pharmacy: what is actually open at 11pm](docs/seoul-pharmacy-open-late.md)** — there is no 24-hour pharmacy chain; a district late-night pharmacy (공공심야약국) runs to 01:00 by rule, and a registered convenience store sells 13 fixed medicines all night.
+- **[Korea pharmacy vs Olive Young: which is cheaper?](docs/korea-pharmacy-vs-olive-young-price.md)** — Olive Young moves the list price with 1+1 and coupons; the pharmacy sells one bottle and can name a cheaper identical-ingredient product; pharmacy-only PDRN creams have no second price at all.
+- **[Korea tax refund 2026: the ₩15,000 rule](docs/korea-tax-refund-15000-won.md)** — instant at the till, passport in hand, and the ceilings that catch people.
+
+## Tracing a leak
+
+- **[Does KakaoTalk "normal quality" remove an invisible watermark?](docs/kakaotalk-watermark-test.md)** — measured, including the messenger-sized 0.60× / q60 row that failed while 0.75× and 0.50× survived.
+- **[How to trace a leaked floor plan or contract PDF to the broker who leaked it](docs/trace-a-leaked-floor-plan-pdf.md)** — one sealed copy per recipient, what survives re-compression and cropping, and where the trace stops (a camera re-shot cannot be traced).
+
+The live versions, with every table and the date each number was read: **[the hub](https://raonandbamti.github.io/voltbench-hub/)** · **[Seoul at 11pm](https://raonandbamti.github.io/voltbench-hub/korea-24-hour-pharmacy-2026.html)** · **[two price lanes](https://raonandbamti.github.io/voltbench-hub/korea-pharmacy-vs-olive-young-price-2026.html)** · **[the KakaoTalk test](https://raonandbamti.github.io/voltbench-hub/kakaotalk-image-compression-watermark-2026.html)**
+
 ## How the numbers are kept
 
 Each page names its vendor sources and the date each rate was read, and none of them claims a

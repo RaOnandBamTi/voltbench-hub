@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Does KakaoTalk normal quality remove an invisible watermark? Measured (2026) | VoltBench</title>
+  <meta name="description" content="Normal quality resizes and re-encodes a photo as a low-quality JPEG, and that is exactly where an invisible watermark is weakest. In our published run the messenger-sized 0.60x / q60 copy was the one that failed. The full table, what still survives, and how to test your own file free." />
+  <meta name="keywords" content="KakaoTalk watermark, does KakaoTalk remove watermark, KakaoTalk normal quality compression, invisible watermark messenger, trace leaked photo, 디지털 워터마크, 카톡 사진 워터마크, image watermark test 2026, VoltBench, LeakID" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://raonandbamti.github.io/voltbench-hub/kakaotalk-image-compression-watermark-2026.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Does KakaoTalk's normal quality remove an invisible watermark?" />
+  <meta property="og:description" content="Normal quality resizes and re-encodes a photo as a low-quality JPEG, and that is exactly where an invisible watermark is weakest. In our published run the messenger-sized 0.60x / q60 copy was the one that failed. The full table, what still survives, and how to test your own file free." />
+  <meta property="og:url" content="https://raonandbamti.github.io/voltbench-hub/kakaotalk-image-compression-watermark-2026.html" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 56px; color: #111; line-height: 1.6; background: #fff; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 18px 0 12px; letter-spacing: -0.01em; }
+    h2 { font-size: 20px; margin: 36px 0 10px; }
+    h3 { font-size: 16px; margin: 22px 0 6px; }
+    p, li { font-size: 16px; }
+    nav { font-size: 14px; color: #666; border-bottom: 1px solid #e5e5e5; padding-bottom: 14px; }
+    nav a { color: #111; text-decoration: none; border-bottom: 1px solid #111; }
+    a { color: #111; }
+    .lede { font-size: 17px; color: #333; }
+    .rule { border-top: 1px solid #111; margin: 8px 0 0; }
+    .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid #e5e5e5; margin: 16px 0; }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ececec; padding: 9px 12px; text-align: left; font-size: 14.5px; vertical-align: top; }
+    th { background: #fafafa; font-weight: 600; white-space: nowrap; }
+    .pill { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border: 1px solid #111; border-radius: 2px; }
+    .pill.grn { background: #e3efe6; color: #111; border-color: #6f9a7c; }
+    .pill.red { background: #111; color: #fff; border-color: #111; }
+    .cta { display: inline-block; background: #111; color: #fff; padding: 13px 20px; border-radius: 2px; text-decoration: none; font-weight: 600; margin: 8px 10px 0 0; }
+    .cta.sec { background: #fff; color: #111; border: 1px solid #111; }
+    .doors { margin: 22px 0 4px; }
+    .box { border: 1px solid #111; padding: 18px 20px; margin: 22px 0; }
+    .fine { font-size: 13px; color: #555; line-height: 1.65; }
+    code { font-size: 13.5px; background: #f4f4f4; padding: 1px 5px; }
+    td a { color: #111; text-decoration: underline; text-decoration-color: #b9b9b9; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    ul, ol { padding-left: 20px; }
+    dl { margin: 0; }
+    dt { font-weight: 600; margin-top: 14px; }
+    dd { margin: 2px 0 0; color: #333; }
+    .src { font-size: 13px; color: #444; }
+    .src li { margin-bottom: 6px; }
+    @media (max-width: 560px) {
+      body { padding: 20px 14px 44px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      .cta { display: block; text-align: center; margin-right: 0; }
+      .tablewrap { border: 0; overflow: visible; }
+      table { min-width: 0; display: block; }
+      thead { display: none; }
+      tbody { display: block; }
+      tr { display: block; border: 1px solid #e5e5e5; margin: 10px 0; padding: 6px 0; }
+      td { display: block; border: 0; padding: 3px 12px; text-align: left; }
+      td:first-child { font-weight: 600; }
+      td[data-label]::before { content: attr(data-label) " · "; color: #777; }
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="./">VoltBench</a> · <a href="korea-customs-medication-guide-2026.html">Korea medicine rules</a> · <a href="korea-24-hour-pharmacy-2026.html">Open at 11pm</a> · <a href="korea-pharmacy-vs-olive-young-price-2026.html">Pharmacy or Olive Young</a> · <a href="kakaotalk-image-compression-watermark-2026.html">KakaoTalk test</a> · <a href="leakid-watermark-2026.html">LeakID measured</a></nav>
+
+  <h1>Does KakaoTalk's normal quality remove an invisible watermark?</h1>
+  <p class="lede">It can — and on our own test image, the messenger-sized copy is the one that failed. That is a more useful answer than "it survives everything", so here is the measured table, the row that broke, and the 60-second way to test the file you are actually about to send.</p>
+  <p class="fine">Measured on the LeakID detector already published on this hub: one sealed image, ten decoy files for the null distribution, copies made at the stated transformations. Results depend on the image's size and detail; a single row is a measurement, not a promise.</p>
+  <div class="rule"></div>
+<div class="doors"><a class="cta" href="https://kscan-app-oy5q.onrender.com/?src=vb_vb_lt_kakao" target="_blank" rel="noopener">Seal a file and test it free (3 a month) &rarr;</a><a class="cta sec" href="https://leakid-zero-knowledge-api.onrender.com/?src=vb_vb_lt_kakao" target="_blank" rel="noopener">See every measured row &rarr;</a></div>
+
+  <h2>Short answer: it can, and on our own test image it did</h2>
+  <p>KakaoTalk's <em>normal quality</em> setting does two things to a photo before it is sent: it shrinks the long edge, and it re-encodes the pixels as a low-quality JPEG. An invisible watermark lives in exactly those pixels, so the honest answer is not "it survives messaging apps". The honest answer is that <strong>the mark has a measured edge, and normal-quality KakaoTalk sits near it</strong>.</p>
+  <p>In the LeakID measurement runs published on this hub, the copy that broke the mark was the one scaled to 0.60× and encoded at JPEG q60 — the size and quality a messenger produces. It came back <strong>not identified</strong> (r 0.0869, z 1.61), while the same photo at 0.75× and q65, at 0.50× and q65, cropped 3–10%, or rotated 90° still named its recipient.</p>
+
+  <h2>What the numbers looked like</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>What was done to the sealed copy</th><th>Identified?</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Copy">PNG, untouched</td><td data-label="Result"><span class="pill grn">Named</span></td><td data-label="Note">The reference copy.</td></tr>
+        <tr><td data-label="Copy">JPEG q85 / q65 / q35 / q20</td><td data-label="Result"><span class="pill grn">Named</span></td><td data-label="Note">Heavy re-compression alone is not enough to lose it.</td></tr>
+        <tr><td data-label="Copy">0.75× downscale + q65</td><td data-label="Result"><span class="pill grn">Named</span></td><td data-label="Note">The usual "send as a smaller photo" case.</td></tr>
+        <tr><td data-label="Copy">0.50× downscale + q65</td><td data-label="Result"><span class="pill grn">Named</span></td><td data-label="Note">Half size still carried it.</td></tr>
+        <tr><td data-label="Copy">3% / 5% / 10% crop + q65</td><td data-label="Result"><span class="pill grn">Named</span></td><td data-label="Note">Someone trimming the edges does not erase it.</td></tr>
+        <tr><td data-label="Copy">90° rotation + q65</td><td data-label="Result"><span class="pill grn">Named</span></td><td data-label="Note">Slow (11 s), but it answered.</td></tr>
+        <tr><td data-label="Copy">0.60× downscale + q60 (messenger-sized)</td><td data-label="Result"><span class="pill red">Not identified</span></td><td data-label="Note">This is the row that matters for KakaoTalk normal quality.</td></tr>
+        <tr><td data-label="Copy">0.40× downscale + q65</td><td data-label="Result"><span class="pill red">Not identified</span></td><td data-label="Note">Thumbnail territory.</td></tr>
+        <tr><td data-label="Copy">Photo of the screen / of the print, taken with a camera</td><td data-label="Result"><span class="pill red">Not identified</span></td><td data-label="Note">The mark is a pixel pattern; a camera rewrites the pixels.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fine">One image, one recipient per copy, ten decoy files run through the same detector to build the null distribution. "Named" means the copy matched the recipient it was sealed for at a correlation far outside that null. The full method and the earlier B2B run are on <a href="leakid-watermark-2026.html">what a watermark survives</a> and <a href="leakid-b2b-document-tracing-2026.html">the client-file case</a>.</p>
+
+  <h2>So: normal quality or file?</h2>
+  <p>If the trace has to hold, do not send the file through a messenger's photo lane at all.</p>
+  <ul>
+    <li><strong>"Send as file"</strong> (파일 전송) hands over the original bytes, and the original survives by definition.</li>
+    <li><strong>Normal quality</strong> may still be traceable — on a large, detailed image the mark often survives a 0.6× resize — but you are relying on the image, not on a guarantee.</li>
+    <li><strong>Test your own file first.</strong> Three traces a month are free and need no account: seal the file, send it to yourself through the same app you actually use, then run the received copy. If it names you, the route is safe for that file. If it does not, switch to "file".</li>
+  </ul>
+
+  <h2>What this means for a leaked listing photo or floor plan</h2>
+  <p>The realistic leak is not a thief posting your original. It is a broker or a client forwarding the copy you sent them, one tap, at whatever quality their phone chose. The useful question is therefore not "will the exact original be found" but "which of the people I sent it to does this copy belong to". A copy that came back at 0.6× and q60 is exactly the case where you should look twice before concluding anything — and the case where a second copy, from a different channel, can settle it.</p>
+  <p class="fine">LeakID today takes JPG and PNG up to 12 MB. PDF is not sealed directly — a page can be rasterised to an image first. The result is a technical comparison record, not legal proof of who leaked what, and it is stated that way on purpose.</p>
+
+<h2>Questions this page answers</h2>
+<dl>
+<dt>Does KakaoTalk normal quality remove an invisible watermark?</dt><dd>It can. Normal quality resizes the photo and re-encodes it as a low-quality JPEG, which is exactly the operation a spatial invisible watermark is weakest against. In our published measurement the 0.60× / JPEG q60 copy — the size a messenger produces — came back not identified, while 0.75×, 0.50×, crops up to 10% and 90° rotation still named their recipient. The outcome depends on the image, so test your own file before relying on it.</dd>
+<dt>What quality should I send so the trace survives?</dt><dd>Original quality, or send as a file, which passes the original bytes through untouched. A messenger's photo lane re-encodes; the file lane does not.</dd>
+<dt>Does a screenshot keep the watermark?</dt><dd>A screenshot of the image on screen keeps the pixels, so a mark that was visible in the pixels is still in them. Taking a photograph of the screen or of a printed page with a camera does not: the camera rewrites the pixels and the mark is lost.</dd>
+<dt>Can a watermark survive cropping?</dt><dd>In the published run, crops of 3%, 5% and 10% plus JPEG q65 all still identified the recipient, because the detector re-searches scale and position. Extreme crops that leave only a corner of the image are a different case.</dd>
+<dt>Can I test my own file for free?</dt><dd>Yes. Three traces a month need no account, in the browser, and the original is never uploaded: sealing happens on your device and the detector works on a copy you provide.</dd>
+</dl>
+
+<div class="doors"><a class="cta" href="https://kscan-app-oy5q.onrender.com/?src=vb_vb_lt_kakao" target="_blank" rel="noopener">Seal a file and test it free (3 a month) &rarr;</a><a class="cta sec" href="https://leakid-zero-knowledge-api.onrender.com/?src=vb_vb_lt_kakao" target="_blank" rel="noopener">See every measured row &rarr;</a></div>
+  <p class="fine" style="margin-top:26px">More on this hub: <a href="korea-customs-medication-guide-2026.html">medicine at Korean customs</a> · <a href="korea-24-hour-pharmacy-2026.html">what is open at 11pm</a> · <a href="korea-pharmacy-vs-olive-young-price-2026.html">pharmacy or Olive Young</a> · <a href="kakaotalk-image-compression-watermark-2026.html">the KakaoTalk test</a> · <a href="leakid-watermark-2026.html">what a watermark survives</a></p>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Does KakaoTalk's normal quality remove an invisible watermark?", "description": "Normal quality resizes and re-encodes a photo as a low-quality JPEG, and that is exactly where an invisible watermark is weakest. In our published run the messenger-sized 0.60x / q60 copy was the one that failed. The full table, what still survives, and how to test your own file free.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "author": {"@type": "Organization", "name": "VoltBench"}, "publisher": {"@type": "Organization", "name": "VoltBench", "url": "https://raonandbamti.github.io/voltbench-hub/"}, "mainEntityOfPage": "https://raonandbamti.github.io/voltbench-hub/kakaotalk-image-compression-watermark-2026.html", "about": ["KakaoTalk", "invisible watermark", "JPEG compression", "leak tracing"]}
+  </script>
+  <script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does KakaoTalk normal quality remove an invisible watermark?", "acceptedAnswer": {"@type": "Answer", "text": "It can. Normal quality resizes the photo and re-encodes it as a low-quality JPEG, which is exactly the operation a spatial invisible watermark is weakest against. In our published measurement the 0.60× / JPEG q60 copy — the size a messenger produces — came back not identified, while 0.75×, 0.50×, crops up to 10% and 90° rotation still named their recipient. The outcome depends on the image, so test your own file before relying on it."}}, {"@type": "Question", "name": "What quality should I send so the trace survives?", "acceptedAnswer": {"@type": "Answer", "text": "Original quality, or send as a file, which passes the original bytes through untouched. A messenger's photo lane re-encodes; the file lane does not."}}, {"@type": "Question", "name": "Does a screenshot keep the watermark?", "acceptedAnswer": {"@type": "Answer", "text": "A screenshot of the image on screen keeps the pixels, so a mark that was visible in the pixels is still in them. Taking a photograph of the screen or of a printed page with a camera does not: the camera rewrites the pixels and the mark is lost."}}, {"@type": "Question", "name": "Can a watermark survive cropping?", "acceptedAnswer": {"@type": "Answer", "text": "In the published run, crops of 3%, 5% and 10% plus JPEG q65 all still identified the recipient, because the detector re-searches scale and position. Extreme crops that leave only a corner of the image are a different case."}}, {"@type": "Question", "name": "Can I test my own file for free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Three traces a month need no account, in the browser, and the original is never uploaded: sealing happens on your device and the detector works on a copy you provide."}}]}
+  </script>
+<!-- Contact &amp; privacy: the line a reader (or a regulator) needs in order
+     to know what this page counts and whom to ask. The counter is a
+     cookieless 1x1 GIF on our own K-Shelf service; nothing else leaves. -->
+<div style="padding-top:0">
+  <p style="margin:0;padding:20px 0 46px;border-top:1px solid #E5E7EB;font-size:12px;line-height:1.7;color:#6B7280"><strong style="color:#111">Contact &amp; privacy.</strong> One 1&times;1 pixel from our own K-Shelf counter (kscan-app-oy5q.onrender.com) records that this page was opened &mdash; this page's name, the channel that sent you and a date, with no cookie, no identifier, no address stored and no profile built. There is no account, form or newsletter here, we hold no visitor email address, and no visitor data is sold or shared without a lawful request. Questions, a correction or a data request: <a href="mailto:kshelf.official@proton.me" style="color:#111">kshelf.official@proton.me</a>.</p>
+</div>
+<!-- One anonymous page open: a 1x1 GIF from the K-Shelf counter.
+     The channel is read from utm_source (or ref), so a visit that came from a
+     tagged link is attributed instead of landing in one undivided total. -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = (q.get("utm_source") || q.get("ref") || "vb_lt_kakao").toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "").slice(0, 24) || "vb_lt_kakao";
+  new Image().src = "https://kscan-app-oy5q.onrender.com/api/beacon?page=vb_lt_kakao&ref=" + encodeURIComponent(src);
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://kscan-app-oy5q.onrender.com/"], a[href^="https://leakid-zero-knowledge-api.onrender.com/"]'), function (a) {
+    try {
+      var u = new URL(a.href, location.href);
+      u.searchParams.set("src", src);
+      a.href = u.href;
+    } catch (e) { /* a link that cannot be rewritten still works */ }
+  });
+})();
+</script>
+<noscript><img src="https://kscan-app-oy5q.onrender.com/api/beacon?page=vb_lt_kakao&amp;ref=vb_lt_kakao" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px"></noscript>
+</body>
+</html>
